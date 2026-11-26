@@ -13,7 +13,7 @@ import { sendEvent } from '@app/shared/utils';
 
 import { SalesDataService } from '@app/data-services';
 
-import { SaleOrder, SaleOrderFields, mapSaleOrderFieldsFromSaleOrder } from '@app/models';
+import { SaleOrderHolder, SaleOrderFields, mapSaleOrderFieldsFromSaleOrderHolder } from '@app/models';
 
 import { SaleOrderEditionEventType } from '../sale-order-edition/sale-order-edition.component';
 
@@ -55,7 +55,7 @@ export class SaleOrderCreatorComponent {
 
       case SaleOrderEditionEventType.CREATE_ORDER:
         Assertion.assertValue(event.payload.order, 'event.payload.order');
-        const order = mapSaleOrderFieldsFromSaleOrder(event.payload.order as SaleOrder);
+        const order = mapSaleOrderFieldsFromSaleOrderHolder(event.payload.order as SaleOrderHolder);
         this.createOrder(order);
         return;
 

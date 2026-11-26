@@ -163,13 +163,13 @@ export interface SaleAuthorization {
 }
 
 
-export interface SaleOrder {
+export interface SaleOrderHolder {
   orderData: SaleOrderData;
   items: SaleOrderItem[];
-  authorization: SaleAuthorization;
   customerCredit: CustomerCredit;
-  shipping: ShippingData;
+  authorization: SaleAuthorization;
   packing: Packing;
+  shipping: ShippingData;
   actions: SaleOrderActions;
 }
 
@@ -308,7 +308,7 @@ export const EmptySaleOrderActions: SaleOrderActions = {
 };
 
 
-export function mapSaleOrderDescriptorFromSaleOrder(order: SaleOrder): SaleOrderDescriptor {
+export function mapSaleOrderDescriptorFromSaleOrderHolder(order: SaleOrderHolder): SaleOrderDescriptor {
   return {
     uid: order.orderData.uid,
     orderNumber: order.orderData.orderNumber,
@@ -327,7 +327,7 @@ export function mapSaleOrderDescriptorFromSaleOrder(order: SaleOrder): SaleOrder
 }
 
 
-export function mapSaleOrderFieldsFromSaleOrder(order: SaleOrder): SaleOrderFields {
+export function mapSaleOrderFieldsFromSaleOrderHolder(order: SaleOrderHolder): SaleOrderFields {
   const orderFields: SaleOrderFields = {
     uid: order.orderData.uid,
     orderNumber: order.orderData.orderNumber,
@@ -366,9 +366,9 @@ export function mapSaleOrderItemFieldsFromSaleOrderItem(orderItem: SaleOrderItem
 }
 
 
-export function EmptySaleOrder(): SaleOrder {
+export function EmptySaleOrderHolder(): SaleOrderHolder {
 
-  return clone<SaleOrder>({
+  return clone<SaleOrderHolder>({
     orderData: EmptySaleOrderData,
     items: [],
     authorization: EmptySaleAuthorization,

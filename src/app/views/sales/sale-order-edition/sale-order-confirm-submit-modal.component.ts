@@ -11,7 +11,7 @@ import { EventInfo } from '@app/core';
 
 import { sendEvent } from '@app/shared/utils';
 
-import { EmptySaleOrder, SaleOrder } from '@app/models';
+import { EmptySaleOrderHolder, SaleOrderHolder } from '@app/models';
 
 
 export type SaleOrderSubmitType = 'Cancel' | 'Apply' | 'Authorize' | 'Desauthorize';
@@ -28,7 +28,7 @@ export enum SaleOrderConfirmSubmitModalEventType {
 })
 export class SaleOrderConfirmSubmitModalComponent {
 
-  @Input() order: SaleOrder = EmptySaleOrder();
+  @Input() order: SaleOrderHolder = EmptySaleOrderHolder();
 
   @Input() mode: SaleOrderSubmitType = 'Desauthorize';
 

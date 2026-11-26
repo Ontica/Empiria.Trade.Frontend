@@ -9,7 +9,7 @@ import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from
 
 import { ApplicationStatusService, DateStringLibrary, EventInfo } from '@app/core';
 
-import { DefaultOrdersTypeConfig, EmptySaleOrder, SaleOrder, OrdersTypeConfig,
+import { DefaultOrdersTypeConfig, EmptySaleOrderHolder, SaleOrderHolder, OrdersTypeConfig,
          OrdersQueryType } from '@app/models';
 
 import { FormatLibrary, sendEvent } from '@app/shared/utils';
@@ -36,7 +36,7 @@ export class SaleOrderTabbedViewComponent implements OnChanges {
 
   @Input() config: OrdersTypeConfig = DefaultOrdersTypeConfig;
 
-  @Input() order: SaleOrder = EmptySaleOrder();
+  @Input() order: SaleOrderHolder = EmptySaleOrderHolder();
 
   @Output() saleOrderTabbedViewEvent = new EventEmitter<EventInfo>();
 

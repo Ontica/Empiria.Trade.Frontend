@@ -13,7 +13,8 @@ import { sendEvent } from '@app/shared/utils';
 
 import { SalesDataService } from '@app/data-services';
 
-import { EmptySaleOrder, SaleOrder, SaleOrderFields, mapSaleOrderFieldsFromSaleOrder } from '@app/models';
+import { EmptySaleOrderHolder, SaleOrderHolder, SaleOrderFields,
+         mapSaleOrderFieldsFromSaleOrderHolder } from '@app/models';
 
 import { SaleOrderEditionEventType } from '../sale-order-edition/sale-order-edition.component';
 
@@ -31,7 +32,7 @@ export enum SaleOrderEditorEventType {
 })
 export class SaleOrderEditorComponent {
 
-  @Input() order: SaleOrder = EmptySaleOrder();
+  @Input() order: SaleOrderHolder = EmptySaleOrderHolder();
 
   @Output() saleOrderEditorEvent = new EventEmitter<EventInfo>();
 
@@ -51,7 +52,7 @@ export class SaleOrderEditorComponent {
       case SaleOrderEditionEventType.UPDATE_ORDER:
         Assertion.assertValue(event.payload.order, 'event.payload.order');
         this.updateOrder(
-          mapSaleOrderFieldsFromSaleOrder(event.payload.order as SaleOrder)
+          mapSaleOrderFieldsFromSaleOrderHolder(event.payload.order as SaleOrderHolder)
         );
         return;
 

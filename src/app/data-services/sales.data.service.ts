@@ -9,7 +9,7 @@ import { Injectable } from '@angular/core';
 
 import { Assertion, EmpObservable, HttpService, Identifiable } from '@app/core';
 
-import { SaleOrder, OrdersDataTable, SaleOrderFields, SalesOrdersQuery } from '@app/models';
+import { SaleOrderHolder, OrdersDataTable, SaleOrderFields, SalesOrdersQuery } from '@app/models';
 
 
 @Injectable()
@@ -48,88 +48,88 @@ export class SalesDataService {
   }
 
 
-  getOrder(orderUID: string, queryType: string): EmpObservable<SaleOrder> {
+  getOrder(orderUID: string, queryType: string): EmpObservable<SaleOrderHolder> {
     Assertion.assertValue(orderUID, 'orderUID');
     Assertion.assertValue(queryType, 'queryType');
 
     const path = `v4/trade/sales/orders/${orderUID}/${queryType}`;
 
-    return this.http.get<SaleOrder>(path);
+    return this.http.get<SaleOrderHolder>(path);
   }
 
 
-  calculateOrder(dataFields: SaleOrderFields): EmpObservable<SaleOrder> {
+  calculateOrder(dataFields: SaleOrderFields): EmpObservable<SaleOrderHolder> {
     Assertion.assertValue(dataFields, 'dataFields');
 
     const path = `v4/trade/sales/orders/process`;
 
-    return this.http.post<SaleOrder>(path, dataFields);
+    return this.http.post<SaleOrderHolder>(path, dataFields);
   }
 
 
-  createOrder(dataFields: SaleOrderFields): EmpObservable<SaleOrder> {
+  createOrder(dataFields: SaleOrderFields): EmpObservable<SaleOrderHolder> {
     Assertion.assertValue(dataFields, 'dataFields');
 
     const path = 'v4/trade/sales/orders';
 
-    return this.http.post<SaleOrder>(path, dataFields);
+    return this.http.post<SaleOrderHolder>(path, dataFields);
   }
 
 
-  updateOrder(orderUID: string, dataFields: SaleOrderFields): EmpObservable<SaleOrder> {
+  updateOrder(orderUID: string, dataFields: SaleOrderFields): EmpObservable<SaleOrderHolder> {
     Assertion.assertValue(orderUID, 'orderUID');
     Assertion.assertValue(dataFields, 'dataFields');
 
     const path = `v4/trade/sales/orders/${orderUID}`;
 
-    return this.http.put<SaleOrder>(path, dataFields);
+    return this.http.put<SaleOrderHolder>(path, dataFields);
   }
 
 
-  applyOrder(orderUID: string): EmpObservable<SaleOrder> {
+  applyOrder(orderUID: string): EmpObservable<SaleOrderHolder> {
     Assertion.assertValue(orderUID, 'orderUID');
 
     const path = `v4/trade/sales/orders/${orderUID}/apply`;
 
-    return this.http.post<SaleOrder>(path);
+    return this.http.post<SaleOrderHolder>(path);
   }
 
 
-  authorizeOrder(orderUID: string): EmpObservable<SaleOrder> {
+  authorizeOrder(orderUID: string): EmpObservable<SaleOrderHolder> {
     Assertion.assertValue(orderUID, 'orderUID');
 
     const path = `v4/trade/sales/orders/${orderUID}/authorize`;
 
-    return this.http.post<SaleOrder>(path);
+    return this.http.post<SaleOrderHolder>(path);
   }
 
 
 
-  deauthorizeOrder(orderUID: string, notes: string): EmpObservable<SaleOrder> {
+  deauthorizeOrder(orderUID: string, notes: string): EmpObservable<SaleOrderHolder> {
     Assertion.assertValue(orderUID, 'orderUID');
     Assertion.assertValue(notes, 'notes');
 
     const path = `v4/trade/sales/orders/${orderUID}/deauthorize`;
 
-    return this.http.post<SaleOrder>(path, {notes});
+    return this.http.post<SaleOrderHolder>(path, {notes});
   }
 
 
-  supplyOrder(orderUID: string): EmpObservable<SaleOrder> {
+  supplyOrder(orderUID: string): EmpObservable<SaleOrderHolder> {
     Assertion.assertValue(orderUID, 'orderUID');
 
     const path = `v4/trade/sales/orders/${orderUID}/supply`;
 
-    return this.http.post<SaleOrder>(path);
+    return this.http.post<SaleOrderHolder>(path);
   }
 
 
-  cancelOrder(orderUID: string): EmpObservable<SaleOrder> {
+  cancelOrder(orderUID: string): EmpObservable<SaleOrderHolder> {
     Assertion.assertValue(orderUID, 'orderUID');
 
     const path = `v4/trade/sales/orders/${orderUID}/cancel`;
 
-    return this.http.delete<SaleOrder>(path);
+    return this.http.delete<SaleOrderHolder>(path);
   }
 
 }

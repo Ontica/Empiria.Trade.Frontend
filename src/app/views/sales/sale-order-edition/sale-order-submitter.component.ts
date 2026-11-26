@@ -11,7 +11,7 @@ import { ApplicationStatusService, EventInfo } from '@app/core';
 
 import { sendEvent } from '@app/shared/utils';
 
-import { EmptySaleOrder, SaleOrder } from '@app/models';
+import { EmptySaleOrderHolder, SaleOrderHolder } from '@app/models';
 
 import { SaleOrderConfirmSubmitModalEventType, SaleOrderSubmitType } from './sale-order-confirm-submit-modal.component';
 
@@ -37,7 +37,7 @@ export enum SaleOrderSubmitterEventType {
 })
 export class SaleOrderSubmitterComponent {
 
-  @Input() order: SaleOrder = EmptySaleOrder();
+  @Input() order: SaleOrderHolder = EmptySaleOrderHolder();
 
   @Input() isSaved = false;
 

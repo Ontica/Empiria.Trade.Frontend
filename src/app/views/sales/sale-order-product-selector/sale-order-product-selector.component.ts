@@ -11,7 +11,7 @@ import { Assertion, EventInfo } from '@app/core';
 
 import { sendEvent } from '@app/shared/utils';
 
-import { SaleOrder, SaleOrderFields, mapSaleOrderFieldsFromSaleOrder } from '@app/models';
+import { SaleOrderHolder, SaleOrderFields, mapSaleOrderFieldsFromSaleOrderHolder } from '@app/models';
 
 import { ProductsSeekerEventType } from '@app/views/products/products-seeker/products-seeker.component';
 
@@ -27,7 +27,7 @@ export enum SaleOrderProductSelectorEventType {
 })
 export class SaleOrderProductSelectorComponent implements OnChanges {
 
-  @Input() order: SaleOrder = null;
+  @Input() order: SaleOrderHolder = null;
 
   @Output() saleOrderProductSelectorEvent = new EventEmitter<EventInfo>();
 
@@ -35,7 +35,7 @@ export class SaleOrderProductSelectorComponent implements OnChanges {
 
 
   ngOnChanges() {
-    this.orderForQuery = mapSaleOrderFieldsFromSaleOrder(this.order);
+    this.orderForQuery = mapSaleOrderFieldsFromSaleOrderHolder(this.order);
   }
 
 

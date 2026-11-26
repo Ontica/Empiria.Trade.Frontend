@@ -9,7 +9,7 @@ import { Injectable } from '@angular/core';
 
 import { Assertion, EmpObservable, HttpService, Identifiable } from '@app/core';
 
-import { PackingOrderItemField, Packing, PackingItemFields, SaleOrder,
+import { PackingOrderItemField, Packing, PackingItemFields, SaleOrderHolder,
          InventoryOrderFields } from '@app/models';
 
 
@@ -36,30 +36,30 @@ export class PackingDataService {
 
 
   updateOrderPicking(orderUID: string,
-                     dataFields: InventoryOrderFields): EmpObservable<SaleOrder> {
+                     dataFields: InventoryOrderFields): EmpObservable<SaleOrderHolder> {
     Assertion.assertValue(orderUID, 'orderUID');
     Assertion.assertValue(dataFields, 'dataFields');
 
     const path = `v4/trade/sales/packing/${orderUID}/picking`;
 
-    return this.http.put<SaleOrder>(path, dataFields);
+    return this.http.put<SaleOrderHolder>(path, dataFields);
   }
 
 
   createPackingItem(orderUID: string,
-                    dataFields: PackingItemFields): EmpObservable<SaleOrder> {
+                    dataFields: PackingItemFields): EmpObservable<SaleOrderHolder> {
     Assertion.assertValue(orderUID, 'orderUID');
     Assertion.assertValue(dataFields, 'dataFields');
 
     const path = `v4/trade/sales/packing/${orderUID}/packing-item`;
 
-    return this.http.post<SaleOrder>(path, dataFields);
+    return this.http.post<SaleOrderHolder>(path, dataFields);
   }
 
 
   updatePackingItem(orderUID: string,
                     packingItemUID: string,
-                    dataFields: PackingItemFields): EmpObservable<SaleOrder> {
+                    dataFields: PackingItemFields): EmpObservable<SaleOrderHolder> {
     Assertion.assertValue(orderUID, 'orderUID');
     Assertion.assertValue(packingItemUID, 'packingItemUID');
     Assertion.assertValue(dataFields, 'dataFields');
@@ -67,36 +67,36 @@ export class PackingDataService {
 
     const path = `v4/trade/sales/packing/${orderUID}/packing-item/${packingItemUID}`;
 
-    return this.http.put<SaleOrder>(path, dataFields);
+    return this.http.put<SaleOrderHolder>(path, dataFields);
   }
 
 
   deletePackingItem(orderUID: string,
-                    packingItemUID: string): EmpObservable<SaleOrder> {
+                    packingItemUID: string): EmpObservable<SaleOrderHolder> {
     Assertion.assertValue(packingItemUID, 'packingItemUID');
 
     const path = `v4/trade/sales/packing/${orderUID}/packing-item/${packingItemUID}`;
 
-    return this.http.delete<SaleOrder>(path);
+    return this.http.delete<SaleOrderHolder>(path);
   }
 
 
   createPackingItemEntry(orderUID: string,
                          packingItemUID: string,
-                         entryFields: PackingOrderItemField): EmpObservable<SaleOrder> {
+                         entryFields: PackingOrderItemField): EmpObservable<SaleOrderHolder> {
     Assertion.assertValue(orderUID, 'orderUID');
     Assertion.assertValue(packingItemUID, 'packingItemUID');
     Assertion.assertValue(entryFields, 'entryFields');
 
     const path = `v4/trade/sales/packing/${orderUID}/packing-item/${packingItemUID}`;
 
-    return this.http.post<SaleOrder>(path, entryFields);
+    return this.http.post<SaleOrderHolder>(path, entryFields);
   }
 
 
   removePackingItemEntry(orderUID: string,
                          packingItemUID: string,
-                         packingItemEntryUID: string): EmpObservable<SaleOrder> {
+                         packingItemEntryUID: string): EmpObservable<SaleOrderHolder> {
     Assertion.assertValue(orderUID, 'orderUID');
     Assertion.assertValue(packingItemUID, 'packingItemUID');
     Assertion.assertValue(packingItemEntryUID, 'packingItemEntryUID');
@@ -104,7 +104,7 @@ export class PackingDataService {
     const path = `v4/trade/sales/packing/${orderUID}/packing-item/` +
       `${packingItemUID}/${packingItemEntryUID}`;
 
-    return this.http.delete<SaleOrder>(path);
+    return this.http.delete<SaleOrderHolder>(path);
   }
 
 }

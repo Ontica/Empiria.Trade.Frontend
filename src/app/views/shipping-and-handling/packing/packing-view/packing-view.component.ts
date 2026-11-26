@@ -12,7 +12,7 @@ import { Assertion, EventInfo } from '@app/core';
 import { sendEvent } from '@app/shared/utils';
 
 import { EmptyPacking, PackingOrderItemField, Packing, PackingItem, PackingItemFields,
-         SaleOrder } from '@app/models';
+         SaleOrderHolder } from '@app/models';
 
 import { PackingDataService, SalesDataService } from '@app/data-services';
 
@@ -251,19 +251,19 @@ export class PackingViewComponent {
   }
 
 
-  private resolvePackingItemUpdated(order: SaleOrder) {
+  private resolvePackingItemUpdated(order: SaleOrderHolder) {
     this.resolvePackingItemEntryUpdated(order);
     this.closeEditors();
   }
 
 
-  private resolvePackingItemEntryUpdated(order: SaleOrder) {
+  private resolvePackingItemEntryUpdated(order: SaleOrderHolder) {
     this.refreshPackingItemEntriesEditor(order.packing.packagedItems);
     this.emitPackingUpdated(order);
   }
 
 
-  private emitPackingUpdated(order: SaleOrder) {
+  private emitPackingUpdated(order: SaleOrderHolder) {
     sendEvent(this.packingViewEvent, PackingViewEventType.PACKING_UPDATED, { order });
   }
 

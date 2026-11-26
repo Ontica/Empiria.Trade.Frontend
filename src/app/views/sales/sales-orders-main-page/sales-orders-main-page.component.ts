@@ -23,9 +23,9 @@ import { MessageBoxService } from '@app/shared/services';
 
 import { SalesDataService } from '@app/data-services';
 
-import { EmptySaleOrder, EmptyOrdersDataTable, EmptySalesOrdersQuery, SaleOrder, OrdersDataTable,
+import { EmptySaleOrderHolder, EmptyOrdersDataTable, EmptySalesOrdersQuery, SaleOrderHolder, OrdersDataTable,
          DataTableEntry, SalesOrdersQuery, OrdersTypeConfig, SalesOrdersOperationType, OrdersQueryType,
-         mapSaleOrderDescriptorFromSaleOrder, SalesOrdersOperationsList,
+         mapSaleOrderDescriptorFromSaleOrderHolder, SalesOrdersOperationsList,
          OrdersOperationCommand } from '@app/models';
 
 import { OrdersExplorerEventType } from '@app/views/orders/orders-explorer/orders-explorer.component';
@@ -63,7 +63,7 @@ export class SalesOrdersMainPageComponent implements OnInit, OnDestroy {
 
   salesOrdersData: OrdersDataTable = Object.assign({}, EmptyOrdersDataTable);
 
-  saleOrderSelected: SaleOrder = EmptySaleOrder();
+  saleOrderSelected: SaleOrderHolder = EmptySaleOrderHolder();
 
   operationsList = SalesOrdersOperationsList;
 
@@ -109,7 +109,7 @@ export class SalesOrdersMainPageComponent implements OnInit, OnDestroy {
       case SaleOrderCreatorEventType.ORDER_CREATED:
         Assertion.assertValue(event.payload.order, 'event.payload.order');
         this.displayOrderCreator = false;
-        const orderCreated = event.payload.order as SaleOrder;
+        const orderCreated = event.payload.order as SaleOrderHolder;
         this.insertOrderToList(orderCreated);
         return;
 
@@ -178,7 +178,7 @@ export class SalesOrdersMainPageComponent implements OnInit, OnDestroy {
 
       case SaleOrderTabbedViewEventType.ORDER_UPDATED:
         Assertion.assertValue(event.payload.order, 'event.payload.order');
-        this.insertOrderToList(event.payload.order ?? EmptySaleOrder() as SaleOrder);
+        this.insertOrderToList(event.payload.order ?? EmptySaleOrderHolder() as SaleOrderHolder);
         return;
 
       case SaleOrderTabbedViewEventType.ORDER_CANCELED:
@@ -285,20 +285,20 @@ export class SalesOrdersMainPageComponent implements OnInit, OnDestroy {
   }
 
 
-  private setSaleOrderSelected(order: SaleOrder) {
-    this.saleOrderSelected = clone<SaleOrder>(order);
+  private setSaleOrderSelected(order: SaleOrderHolder) {
+    this.saleOrderSelected = clone<SaleOrderHolder>(order);
     this.displayOrderTabbedView = !!this.saleOrderSelected.orderData.uid;
   }
 
 
   private clearSaleOrderSelected() {
-    this.setSaleOrderSelected(EmptySaleOrder());
+    this.setSaleOrderSelected(EmptySaleOrderHolder());
   }
 
 
-  private insertOrderToList(order: SaleOrder) {
+  private insertOrderToList(order: SaleOrderHolder) {
     if (this.queryExecuted) {
-      const orderToInsert = mapSaleOrderDescriptorFromSaleOrder(order);
+      const orderToInsert = mapSaleOrderDescriptorFromSaleOrderHolder(order);
       const ordersListNew = ArrayLibrary.insertItemTop(this.salesOrdersData.entries, orderToInsert, 'uid');
       this.setSalesOrdersDataEntries(ordersListNew);
     }

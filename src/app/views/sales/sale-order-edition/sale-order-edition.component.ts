@@ -19,8 +19,9 @@ import { AlertService, MessageBoxService } from '@app/shared/services';
 
 import { SalesDataService } from '@app/data-services';
 
-import { DefaultOrdersStatus, EmptySaleOrder, SaleOrder, SaleOrderData, SaleOrderItem, ProductSelection,
-         mapSaleOrderFieldsFromSaleOrder,  mapSaleOrderItemFromProductSelection } from '@app/models';
+import { DefaultOrdersStatus, EmptySaleOrderHolder, SaleOrderHolder, SaleOrderData, SaleOrderItem,
+         ProductSelection, mapSaleOrderFieldsFromSaleOrderHolder,
+         mapSaleOrderItemFromProductSelection } from '@app/models';
 
 import { SaleOrderSubmitterEventType } from './sale-order-submitter.component';
 
@@ -54,7 +55,7 @@ export class SaleOrderEditionComponent implements OnChanges, OnDestroy {
 
   @ViewChild('saleOrderSummary') saleOrderSummary: SaleOrderSummaryComponent;
 
-  @Input() order: SaleOrder = EmptySaleOrder();
+  @Input() order: SaleOrderHolder = EmptySaleOrderHolder();
 
   @Output() saleOrderEditionEvent = new EventEmitter<EventInfo>();
 
@@ -68,7 +69,7 @@ export class SaleOrderEditionComponent implements OnChanges, OnDestroy {
 
   isLoading = false;
 
-  orderForEdition: SaleOrder = EmptySaleOrder();
+  orderForEdition: SaleOrderHolder = EmptySaleOrderHolder();
 
   subscriptionHelper: SubscriptionHelper;
 
@@ -241,7 +242,7 @@ export class SaleOrderEditionComponent implements OnChanges, OnDestroy {
   }
 
 
-  private validateAndEmitEvent(event: SaleOrderEditionEventType, order: SaleOrder) {
+  private validateAndEmitEvent(event: SaleOrderEditionEventType, order: SaleOrderHolder) {
     if (!this.isReady) {
       this.invalidateForms();
       return;
@@ -256,8 +257,8 @@ export class SaleOrderEditionComponent implements OnChanges, OnDestroy {
   }
 
 
-  private setOrderForEdition(order: SaleOrder) {
-    this.orderForEdition = clone<SaleOrder>(order);
+  private setOrderForEdition(order: SaleOrderHolder) {
+    this.orderForEdition = clone<SaleOrderHolder>(order);
   }
 
 
@@ -288,7 +289,7 @@ export class SaleOrderEditionComponent implements OnChanges, OnDestroy {
   }
 
 
-  private validateCalculateOrder(order: SaleOrder) {
+  private validateCalculateOrder(order: SaleOrderHolder) {
     if (this.isOrderDataValid) {
       this.calculateOrder(order);
     } else {
@@ -316,7 +317,7 @@ export class SaleOrderEditionComponent implements OnChanges, OnDestroy {
       return;
     }
 
-    const orderToRecalculate = clone<SaleOrder>(this.orderForEdition);
+    const orderToRecalculate = clone<SaleOrderHolder>(this.orderForEdition);
     orderToRecalculate.items.push(item);
 
     this.validateCalculateOrder(orderToRecalculate);
@@ -324,7 +325,7 @@ export class SaleOrderEditionComponent implements OnChanges, OnDestroy {
 
 
   private updateOrderItem(item: SaleOrderItem) {
-    const orderToRecalculate = clone<SaleOrder>(this.orderForEdition);
+    const orderToRecalculate = clone<SaleOrderHolder>(this.orderForEdition);
     const index = orderToRecalculate.items.findIndex(x => this.isSameOrderItem(x, item));
 
     if(index !== -1) orderToRecalculate.items[index] = item;
@@ -334,16 +335,16 @@ export class SaleOrderEditionComponent implements OnChanges, OnDestroy {
 
 
   private removeOrderItem(item: SaleOrderItem) {
-    const orderToRecalculate = clone<SaleOrder>(this.orderForEdition);
+    const orderToRecalculate = clone<SaleOrderHolder>(this.orderForEdition);
     orderToRecalculate.items = orderToRecalculate.items.filter(x => !this.isSameOrderItem(x, item));
     this.validateCalculateOrder(orderToRecalculate);
   }
 
 
-  private calculateOrder(order: SaleOrder) {
+  private calculateOrder(order: SaleOrderHolder) {
     this.isLoading = true;
 
-    const orderFields = mapSaleOrderFieldsFromSaleOrder(order);
+    const orderFields = mapSaleOrderFieldsFromSaleOrderHolder(order);
 
     this.salesData.calculateOrder(orderFields)
       .firstValue()
@@ -353,7 +354,7 @@ export class SaleOrderEditionComponent implements OnChanges, OnDestroy {
   }
 
 
-  private resolveCalculateOrderResponse(order: SaleOrder) {
+  private resolveCalculateOrderResponse(order: SaleOrderHolder) {
     this.setOrderForEdition(order);
     if(this.displayProductsSelector) {
       this.alertService.openAlert('Se agregó el producto al pedido.');

@@ -15,7 +15,7 @@ import { MessageBoxService } from '@app/shared/services';
 
 import { PackingDataService } from '@app/data-services';
 
-import { EmptyPacking, InventoryOrderFields, SaleOrder, SaleOrderItem, Packing } from '@app/models';
+import { EmptyPacking, InventoryOrderFields, SaleOrderHolder, SaleOrderItem, Packing } from '@app/models';
 
 import {
   InventoryOrderHeaderEventType
@@ -95,7 +95,7 @@ export class PickingEditorComponent {
   }
 
 
-  private resolveUpdateOrderPicking(order: SaleOrder) {
+  private resolveUpdateOrderPicking(order: SaleOrderHolder) {
     const payload = { order };
     sendEvent(this.pickingEditorEvent, PickingEditorEventType.PICKING_UPDATED, payload);
   }
