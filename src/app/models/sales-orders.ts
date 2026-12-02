@@ -18,7 +18,7 @@ import { Customer, CustomerCredit, EmptyAddress, EmptyContact, EmptyCustomer,
 
 import { OrdersQuery, OrdersOperation, OrdersQueryType } from './orders';
 
-import { EmptyPacking, Packing } from './packing';
+import { EmptyPacking, PackagingDescriptor, Packing } from './packing';
 
 import { Presentation, Product, ProductSelection, Vendor } from './product';
 
@@ -168,9 +168,14 @@ export interface SaleOrderHolder {
   items: SaleOrderItem[];
   customerCredit: CustomerCredit;
   authorization: SaleAuthorization;
+  pickings: PackagingDescriptor[];
+  actions: SaleOrderActions;
+
+  // RFX
+  shippings: ShippingData[];
+
   packing: Packing;
   shipping: ShippingData;
-  actions: SaleOrderActions;
 }
 
 
@@ -376,6 +381,8 @@ export function EmptySaleOrderHolder(): SaleOrderHolder {
     shipping: EmptyShippingData,
     packing: EmptyPacking,
     actions: EmptySaleOrderActions,
+    pickings: [],
+    shippings: [],
   });
 
 }

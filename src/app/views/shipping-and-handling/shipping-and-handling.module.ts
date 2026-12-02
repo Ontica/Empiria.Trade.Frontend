@@ -15,7 +15,13 @@ import { SharedModule } from '@app/shared/shared.module';
 import { InventoryModule } from '../inventory/inventory.module';
 import { ProductsModule } from '../products/products.module';
 
-import { PickingEditorComponent } from './picking/picking-editor.component';
+import { PickingsMainPageComponent } from './picking/pickings-main-page/pickings-main-page.component';
+import { PickingsExplorerComponent } from './picking/pickings-explorer/pickings-explorer.component';
+import { PickingsFilterComponent } from './picking/pickings-explorer/pickings-filter.component';
+import { PickingsTableComponent } from './picking/pickings-explorer/pickings-table.component';
+import { PickingTabbedViewComponent } from './picking/picking-tabbed-view/picking-tabbed-view.component';
+
+import { PickingEditorComponent } from './picking/picking-editor/picking-editor.component';
 import { PackingViewComponent } from './packing/packing-view/packing-view.component';
 import { PackingStatusComponent } from './packing/packing-view/packing-status.component';
 import { PackingItemsTableComponent } from './packing/packing-view/packing-items-table.component';
@@ -64,6 +70,12 @@ import { ShippingTabbedViewComponent } from './shipping/shipping-tabbed-view/shi
     ProductsModule,
   ],
   declarations: [
+    PickingsMainPageComponent,
+    PickingsExplorerComponent,
+    PickingsFilterComponent,
+    PickingsTableComponent,
+    PickingTabbedViewComponent,
+
     PickingEditorComponent,
     PackingViewComponent,
     PackingStatusComponent,
@@ -99,6 +111,8 @@ import { ShippingTabbedViewComponent } from './shipping/shipping-tabbed-view/shi
     ShippingTabbedViewComponent,
   ],
   exports: [
+    PickingsMainPageComponent,
+    PickingsTableComponent,
     PickingEditorComponent,
     PackingViewComponent,
     OrderShippingViewerComponent,

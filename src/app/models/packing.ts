@@ -5,11 +5,53 @@
  * See LICENSE.txt in the project root for complete license information.
  */
 
+import { clone } from '@app/shared/utils';
+
+import { DateString } from '@app/core';
+
 import { Presentation, Product, Vendor } from './product';
 
 import { EmptyInventoryPicking, InventoryPicking } from './inventory-orders';
 
-import { SaleOrderItemData } from './sales-orders';
+import { EmptySaleOrderData, SaleOrderData, SaleOrderItem, SaleOrderItemData } from './sales-orders';
+
+import { OrdersQuery } from './orders';
+
+
+export interface PackagingQuery extends OrdersQuery {
+  queryType: string;
+  keywords: string;
+  fromDate: DateString;
+  toDate: DateString;
+  status: string;
+  shippingMethod: string;
+  customerUID: string;
+  shippingStatus: string;
+}
+
+
+export interface PackagingDescriptor {
+  pickingUID: string;
+  orderUID: string;
+  orderNumber: string;
+  pickingNumber: string;
+  weight: number;
+  totalPackages: number;
+  orderTime: DateString;
+  customerName: string;
+  salesAgentName: string;
+  supplierName: string;
+  orderTotal: number;
+  statusName: string;
+}
+
+
+export interface PackagingHolder {
+  orderData: SaleOrderData;
+  items: SaleOrderItem[];
+  packing: Packing;
+  actions: PackagingActions;
+}
 
 
 export interface Packing {
@@ -17,6 +59,19 @@ export interface Packing {
   data: PackingData;
   packagedItems: PackingItem[];
   missingItems: MissingItem[];
+}
+
+
+export interface PackagingActions {
+  can: {
+    editPicking: boolean;
+    editPacking: boolean;
+    closePacking: boolean;
+  };
+  show: {
+    pickingData: boolean;
+    packingData: boolean;
+  };
 }
 
 
@@ -129,4 +184,47 @@ export const EmptyPacking: Packing = {
   data: EmptyPackingData,
   packagedItems: [],
   missingItems: [],
+}
+
+
+export const EmptyPackagingActions: PackagingActions = {
+  can: {
+    editPicking: false,
+    editPacking: false,
+    closePacking: false,
+  },
+  show: {
+    pickingData: false,
+    packingData: false,
+  },
+};
+
+
+export function EmptyPackagingHolder(): PackagingHolder {
+
+  return clone<PackagingHolder>({
+    orderData: EmptySaleOrderData,
+    items: [],
+    packing: EmptyPacking,
+    actions: EmptyPackagingActions,
+  });
+
+}
+
+
+export function mapPackagingDescriptorFromPackagingHolder(data: PackagingHolder): PackagingDescriptor {
+  return {
+    pickingUID: data.packing.picking.uid,
+    orderUID: data.orderData.uid,
+    orderNumber: data.orderData.orderNumber,
+    pickingNumber: data.packing.picking.orderNo,
+    weight: data.packing.data.totalWeight,
+    totalPackages: data.packing.data.totalPackages,
+    orderTime: data.orderData.orderTime,
+    customerName: data.orderData.customer.name,
+    salesAgentName: data.orderData.salesAgent.name,
+    supplierName: data.orderData.supplier.name,
+    orderTotal: 0,
+    statusName: data.orderData.statusName,
+  };
 }

@@ -11,7 +11,7 @@ import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms'
 
 import { Assertion, EventInfo, Identifiable } from '@app/core';
 
-import { PackingDataService } from '@app/data-services';
+import { PackagingDataService } from '@app/data-services';
 
 import { PackingItem, PackingItemFields } from '@app/models';
 
@@ -51,7 +51,7 @@ export class PackingItemEditorComponent implements OnChanges, OnInit {
   packageTypeList: Identifiable[] = [];
 
 
-  constructor(private packingData: PackingDataService) {
+  constructor(private packagingData: PackagingDataService) {
     this.initForm();
   }
 
@@ -96,7 +96,7 @@ export class PackingItemEditorComponent implements OnChanges, OnInit {
   private loadDataList() {
     this.isLoading = true;
 
-    this.packingData.getPackageType()
+    this.packagingData.getPackageType()
       .subscribe(x => {
         this.packageTypeList = x;
         this.isLoading = false;

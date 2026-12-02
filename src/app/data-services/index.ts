@@ -17,7 +17,7 @@ export * from './inventory.data.service';
 
 export * from './money-accounts.data.service';
 
-export * from './packing.data.service';
+export * from './packaging.data.service';
 
 export * from './products.data.service';
 

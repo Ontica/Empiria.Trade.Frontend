@@ -19,7 +19,7 @@ import { InventoryDataService } from './inventory.data.service';
 
 import { MoneyAccountsDataService } from './money-accounts.data.service';
 
-import { PackingDataService } from './packing.data.service';
+import { PackagingDataService } from './packaging.data.service';
 
 import { ProductsDataService } from './products.data.service';
 
@@ -41,7 +41,7 @@ import { ShippingDataService } from './shipping-data.service';
     ContactsDataService,
     InventoryDataService,
     MoneyAccountsDataService,
-    PackingDataService,
+    PackagingDataService,
     ProductsDataService,
     PurchasesDataService,
     ReportingDataService,

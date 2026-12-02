@@ -45,7 +45,7 @@ export class DataTableComponent implements OnChanges {
 
   @Input() selectedEntry: DataTableEntry = null;
 
-  @Input() selectedUID: string = null;
+  @Input() selectedUID: string | null = null;
 
   @Input() selectedFieldValue: { field: string; value: any; } = null;
 

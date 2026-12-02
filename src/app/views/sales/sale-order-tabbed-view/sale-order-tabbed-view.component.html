@@ -25,30 +25,17 @@
 
     </mat-tab>
 
-    <mat-tab label="Picking" *ngIf="order.actions.show.pickingData">
+    <mat-tab label="Surtidos" *ngIf="order.actions.show.pickingData">
 
-      <emp-trade-picking-editor
-        [orderUID]="order.orderData.uid"
-        [packing]="order.packing"
-        [items]="order.items"
-        [canEdit]="order.actions.can.editPicking"
-        (pickingEditorEvent)="onPickingEditorEvent($event)">
+      <ng-template matTabContent>
 
-      </emp-trade-picking-editor>
+        <emp-trade-pickings-table
+          [dataList]="order.pickings"
+          [queryExecuted]="true">
 
+        </emp-trade-pickings-table>
 
-    </mat-tab>
-
-    <mat-tab label="Packing" *ngIf="order.actions.show.packingData">
-
-      <emp-trade-packing-view
-        [orderUID]="order.orderData.uid"
-        [packing]="order.packing"
-        [canEdit]="order.actions.can.editPacking"
-        [canClose]="order.actions.can.closePacking"
-        (packingViewEvent)="onPackingViewEvent($event)">
-
-      </emp-trade-packing-view>
+      </ng-template>
 
     </mat-tab>
 

@@ -1,0 +1,36 @@
+<emp-ng-card
+  [title]="title"
+  [hint]="hint"
+  (cardClose)="onClose()" >
+
+  <mat-tab-group mat-stretch-tabs="false" [(selectedIndex)]="selectedTabIndex" >
+
+    <mat-tab label="Picking" *ngIf="data.actions.show.pickingData">
+
+      <emp-trade-picking-editor
+        [orderUID]="data.orderData.uid"
+        [packing]="data.packing"
+        [items]="data.items"
+        [canEdit]="data.actions.can.editPicking"
+        (pickingEditorEvent)="onPickingEditorEvent($event)">
+
+      </emp-trade-picking-editor>
+
+    </mat-tab>
+
+    <mat-tab label="Packing" *ngIf="data.actions.show.packingData">
+
+      <emp-trade-packing-view
+        [orderUID]="data.orderData.uid"
+        [packing]="data.packing"
+        [canEdit]="data.actions.can.editPacking"
+        [canClose]="data.actions.can.closePacking"
+        (packingViewEvent)="onPackingViewEvent($event)">
+
+      </emp-trade-packing-view>
+
+    </mat-tab>
+
+  </mat-tab-group>
+
+</emp-ng-card>

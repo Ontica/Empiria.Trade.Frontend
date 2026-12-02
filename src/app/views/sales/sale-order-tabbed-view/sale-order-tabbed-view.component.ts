@@ -17,10 +17,9 @@ import { FormatLibrary, sendEvent } from '@app/shared/utils';
 import { SaleOrderEditorEventType } from '../sale-order/sale-order-editor.component';
 
 import {
-  PackingViewEventType
-} from '@app/views/shipping-and-handling/packing/packing-view/packing-view.component';
+  PickingEditorEventType
+} from '@app/views/shipping-and-handling/picking/picking-editor/picking-editor.component';
 
-import { PickingEditorEventType } from '@app/views/shipping-and-handling/picking/picking-editor.component';
 
 export enum SaleOrderTabbedViewEventType {
   CLOSE_BUTTON_CLICKED = 'SaleOrderTabbedViewComponent.Event.CloseButtonClicked',
@@ -74,18 +73,15 @@ export class SaleOrderTabbedViewComponent implements OnChanges {
 
   onSaleOrderEditorEvent(event: EventInfo) {
     switch (event.type as SaleOrderEditorEventType) {
-
       case SaleOrderEditorEventType.ORDER_UPDATED:
       case SaleOrderEditorEventType.ORDER_APPLIED:
       case SaleOrderEditorEventType.ORDER_AUTHORIZED:
       case SaleOrderEditorEventType.ORDER_DEAUTHORIZED:
         sendEvent(this.saleOrderTabbedViewEvent, SaleOrderTabbedViewEventType.ORDER_UPDATED, event.payload);
         return;
-
       case SaleOrderEditorEventType.ORDER_CANCELED:
         sendEvent(this.saleOrderTabbedViewEvent, SaleOrderTabbedViewEventType.ORDER_CANCELED, event.payload);
         return;
-
       default:
         console.log(`Unhandled user interface event ${event.type}`);
         return;
@@ -95,26 +91,9 @@ export class SaleOrderTabbedViewComponent implements OnChanges {
 
   onPickingEditorEvent(event: EventInfo) {
     switch (event.type as PickingEditorEventType) {
-
       case PickingEditorEventType.PICKING_UPDATED:
         sendEvent(this.saleOrderTabbedViewEvent, SaleOrderTabbedViewEventType.ORDER_UPDATED, event.payload);
         return;
-
-      default:
-        console.log(`Unhandled user interface event ${event.type}`);
-        return;
-    }
-  }
-
-
-  onPackingViewEvent(event: EventInfo) {
-    switch (event.type as PackingViewEventType) {
-
-      case PackingViewEventType.PACKING_UPDATED:
-      case PackingViewEventType.ORDER_SUPPLIED:
-        sendEvent(this.saleOrderTabbedViewEvent, SaleOrderTabbedViewEventType.ORDER_UPDATED, event.payload);
-        return;
-
       default:
         console.log(`Unhandled user interface event ${event.type}`);
         return;

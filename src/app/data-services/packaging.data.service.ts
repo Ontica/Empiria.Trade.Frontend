@@ -9,12 +9,12 @@ import { Injectable } from '@angular/core';
 
 import { Assertion, EmpObservable, HttpService, Identifiable } from '@app/core';
 
-import { PackingOrderItemField, Packing, PackingItemFields, SaleOrderHolder,
-         InventoryOrderFields } from '@app/models';
+import { PackingOrderItemField, PackingItemFields, SaleOrderHolder, InventoryOrderFields, PackagingQuery,
+         PackagingHolder, PackagingDescriptor } from '@app/models';
 
 
 @Injectable()
-export class PackingDataService {
+export class PackagingDataService {
 
   constructor(private http: HttpService) { }
 
@@ -26,12 +26,21 @@ export class PackingDataService {
   }
 
 
-  getOrderPacking(orderUID: string): EmpObservable<Packing> {
-    Assertion.assertValue(orderUID, 'orderUID');
+  searchPickings(query: PackagingQuery): EmpObservable<PackagingDescriptor[]> {
+    Assertion.assertValue(query, 'query');
 
-    const path = `v4/trade/sales/packing/${orderUID}`;
+    const path = 'v4/trade/orders/picking/search';
 
-    return this.http.get<Packing>(path);
+    return this.http.post<PackagingDescriptor[]>(path, query);
+  }
+
+
+  getPicking(pickingUID: string): EmpObservable<PackagingHolder> {
+    Assertion.assertValue(pickingUID, 'pickingUID');
+
+    const path = `v4/trade/orders/pickings/${pickingUID}`;
+
+    return this.http.get<PackagingHolder>(path);
   }
 
 

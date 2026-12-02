@@ -34,7 +34,7 @@ export class OrdersExplorerComponent implements OnChanges {
 
   @Input() data: OrdersDataTable = Object.assign({}, EmptyOrdersDataTable);
 
-  @Input() selectedUID = null;
+  @Input() selectedUID: null | string = null;
 
   @Input() operationsList: OrdersOperation[] = [];
 

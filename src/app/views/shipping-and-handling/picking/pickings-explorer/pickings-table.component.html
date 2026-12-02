@@ -1,0 +1,80 @@
+<cdk-virtual-scroll-viewport tvsItemSize="32">
+
+  <table mat-table [dataSource]="dataSource">
+
+    <ng-container matColumnDef="orderNumber">
+      <th mat-header-cell *matHeaderCellDef class="nowrap"> No. pedido </th>
+      <td mat-cell *matCellDef="let row" class="nowrap">
+        {{ row.orderNumber ?? 'N/D' }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="orderTime">
+      <th mat-header-cell *matHeaderCellDef> Fecha </th>
+      <td mat-cell *matCellDef="let row">
+        {{!!row.orderTime ? (row.orderTime | empDateTimeFormat) : '-'}}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="pickingNumber">
+      <th mat-header-cell *matHeaderCellDef> No. surtido </th>
+      <td mat-cell *matCellDef="let row" class="nowrap">
+        <a class="item-link"
+          (click)="onEntryClicked(row)">
+          {{ row.pickingNumber }}
+        </a>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="customerName">
+      <th mat-header-cell *matHeaderCellDef class="nowrap"> Cliente </th>
+      <td mat-cell *matCellDef="let row">
+        {{row.customerName ?? 'N/D'}}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="statusName">
+      <th mat-header-cell *matHeaderCellDef> Estatus </th>
+      <td mat-cell *matCellDef="let row">
+        <span class="tag">
+          {{ row.statusName }}
+        </span>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="salesAgentName">
+      <th mat-header-cell *matHeaderCellDef class="nowrap"> Vendedor </th>
+      <td mat-cell *matCellDef="let row">
+        {{row.salesAgentName ?? 'N/D'}}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="weight">
+      <th mat-header-cell *matHeaderCellDef class="text-align-right nowrap"> Peso </th>
+      <td mat-cell *matCellDef="let row" class="text-align-right">
+        {{ row.weight ?? 0 }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="totalPackages">
+      <th mat-header-cell *matHeaderCellDef class="text-align-right"> No. Paquetes </th>
+      <td mat-cell *matCellDef="let row" class="text-align-right">
+        {{ row.totalPackages ?? 0 }}
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"
+      [class.row-selected]="row.pickingUID === selectedUID"></tr>
+
+  </table>
+
+  <div *ngIf="!queryExecuted" class="text-not-found">
+    {{isLoading ? 'Cargando...' : 'No se ha invocado la consulta.'}}
+  </div>
+
+  <div *ngIf="queryExecuted && dataList.length === 0" class="text-not-found">
+    No se encontraron registros con el filtro proporcionado.
+  </div>
+
+</cdk-virtual-scroll-viewport>

@@ -30,7 +30,6 @@ import { ShippingAndHandlingModule } from '@app/views/shipping-and-handling/ship
 
     InventoryModule,
     ReportingModule,
-    SalesModule,
     ShippingAndHandlingModule,
   ],
 

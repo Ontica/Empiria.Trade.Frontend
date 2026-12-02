@@ -13,7 +13,7 @@ import { sendEvent } from '@app/shared/utils';
 
 import { MessageBoxService } from '@app/shared/services';
 
-import { PackingDataService } from '@app/data-services';
+import { PackagingDataService } from '@app/data-services';
 
 import { EmptyPacking, InventoryOrderFields, SaleOrderHolder, SaleOrderItem, Packing } from '@app/models';
 
@@ -21,7 +21,7 @@ import {
   InventoryOrderHeaderEventType
 } from '@app/views/inventory/inventory-order/inventory-order-header.component';
 
-import { PackingStatusEventType } from '../packing/packing-view/packing-status.component';
+import { PackingStatusEventType } from '../../packing/packing-view/packing-status.component';
 
 
 export enum PickingEditorEventType {
@@ -47,7 +47,7 @@ export class PickingEditorComponent {
   submitted = false;
 
 
-  constructor(private packingData: PackingDataService,
+  constructor(private packagingData: PackagingDataService,
               private messageBox: MessageBoxService) {
 
   }
@@ -88,7 +88,7 @@ export class PickingEditorComponent {
   private updateOrderPicking(dataFields: InventoryOrderFields) {
     this.submitted = true;
 
-    this.packingData.updateOrderPicking(this.orderUID, dataFields)
+    this.packagingData.updateOrderPicking(this.orderUID, dataFields)
       .firstValue()
       .then(x => this.resolveUpdateOrderPicking(x))
       .finally(() => this.submitted = false);

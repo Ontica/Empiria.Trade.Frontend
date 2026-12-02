@@ -14,7 +14,7 @@ import { sendEvent } from '@app/shared/utils';
 import { EmptyPacking, PackingOrderItemField, Packing, PackingItem, PackingItemFields,
          SaleOrderHolder } from '@app/models';
 
-import { PackingDataService, SalesDataService } from '@app/data-services';
+import { PackagingDataService, SalesDataService } from '@app/data-services';
 
 import { PackingStatusEventType } from './packing-status.component';
 
@@ -61,7 +61,7 @@ export class PackingViewComponent {
   hasError = false;
 
 
-  constructor(private packingData: PackingDataService,
+  constructor(private packagingData: PackagingDataService,
               private salesData: SalesDataService) { }
 
 
@@ -191,7 +191,7 @@ export class PackingViewComponent {
   private createPackingItem(orderUID: string, packingItemFields: PackingItemFields) {
     this.submitted = true;
 
-    this.packingData.createPackingItem(orderUID, packingItemFields)
+    this.packagingData.createPackingItem(orderUID, packingItemFields)
       .firstValue()
       .then(x => {
         this.resolvePackingItemUpdated(x);
@@ -204,7 +204,7 @@ export class PackingViewComponent {
   private updatePackingItem(orderUID: string, packingItemUID: string, packingItemFields: PackingItemFields) {
     this.submitted = true;
 
-    this.packingData.updatePackingItem(orderUID, packingItemUID, packingItemFields)
+    this.packagingData.updatePackingItem(orderUID, packingItemUID, packingItemFields)
       .firstValue()
       .then(x => this.resolvePackingItemUpdated(x))
       .finally(() => this.submitted = false);
@@ -214,7 +214,7 @@ export class PackingViewComponent {
   private deletePackingItem(orderUID: string, packingItemUID: string) {
     this.submitted = true;
 
-    this.packingData.deletePackingItem(orderUID, packingItemUID)
+    this.packagingData.deletePackingItem(orderUID, packingItemUID)
       .firstValue()
       .then(x => this.resolvePackingItemUpdated(x))
       .finally(() => this.submitted = false);
@@ -224,7 +224,7 @@ export class PackingViewComponent {
   private assignPackingItemEntry(orderUID: string, packingItemUID: string, entryFields: PackingOrderItemField) {
     this.submitted = true;
 
-    this.packingData.createPackingItemEntry(orderUID, packingItemUID, entryFields)
+    this.packagingData.createPackingItemEntry(orderUID, packingItemUID, entryFields)
       .firstValue()
       .then(x => this.resolvePackingItemEntryUpdated(x))
       .finally(() => this.submitted = false);
@@ -234,7 +234,7 @@ export class PackingViewComponent {
   private removePackingItemEntry(orderUID: string, packingItemUID: string, packingItemEntryUID: string) {
     this.submitted = true;
 
-    this.packingData.removePackingItemEntry(orderUID, packingItemUID, packingItemEntryUID)
+    this.packagingData.removePackingItemEntry(orderUID, packingItemUID, packingItemEntryUID)
       .firstValue()
       .then(x => this.resolvePackingItemEntryUpdated(x))
       .finally(() => this.submitted = false);
