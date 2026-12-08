@@ -54,6 +54,9 @@ export enum PERMISSIONS {
   //
   MODULE_ADMINISTRACION_DE_SISTEMA = 'module-administracion-de-sistema',
 
+  // CUENTAS Y CAJAS
+  ROUTE_CUENTAS_Y_CAJAS = 'route-cuentas-y-cajas',
+
   // PANEL DE CONTROL
   ROUTE_PANEL_CONTROL = 'route-panel-control',
   FEATURE_CAMBIAR_PASSWORD = 'feature-modificar-password',

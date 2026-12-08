@@ -11,7 +11,7 @@
         <emp-ng-select
           formControlName="moneyAccountTypeUID"
           [items]="moneyAccountTypesList"
-          [config]="{selectFirst: true}"
+          [config]="{selectFirst: true, virtualScroll: true}"
           [loading]="isLoading"
           [showError]="formHelper.isControlInvalid(form.controls.moneyAccountTypeUID)">
         </emp-ng-select>

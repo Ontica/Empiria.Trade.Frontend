@@ -199,7 +199,7 @@ export const ROUTES = {
   },
 
   administracion_cuentas_y_cajas: {
-    permission: PERMISSIONS.BLOCKED,
+    permission: PERMISSIONS.ROUTE_CUENTAS_Y_CAJAS,
     parent: 'administracion',
     path: 'cuentas-y-cajas',
     fullpath: '/administracion/cuentas-y-cajas',
