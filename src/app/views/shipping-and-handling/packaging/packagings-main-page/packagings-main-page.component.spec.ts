@@ -7,21 +7,21 @@
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PickingsMainPageComponent } from './pickings-main-page.component';
+import { PackagingsMainPageComponent } from './packagings-main-page.component';
 
-describe('PickingsMainPageComponent', () => {
-  let component: PickingsMainPageComponent;
-  let fixture: ComponentFixture<PickingsMainPageComponent>;
+describe('PackagingsMainPageComponent', () => {
+  let component: PackagingsMainPageComponent;
+  let fixture: ComponentFixture<PackagingsMainPageComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PickingsMainPageComponent ]
+      declarations: [ PackagingsMainPageComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(PickingsMainPageComponent);
+    fixture = TestBed.createComponent(PackagingsMainPageComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

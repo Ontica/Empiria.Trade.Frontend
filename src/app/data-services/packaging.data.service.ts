@@ -9,8 +9,8 @@ import { Injectable } from '@angular/core';
 
 import { Assertion, EmpObservable, HttpService, Identifiable } from '@app/core';
 
-import { PackingOrderItemField, PackingItemFields, SaleOrderHolder, InventoryOrderFields, PackagingQuery,
-         PackagingHolder, PackagingDescriptor } from '@app/models';
+import { PackingOrderItemFields, PackingItemFields, InventoryOrderFields, PackagingQuery, PackagingHolder,
+         PackagingDescriptor } from '@app/models';
 
 
 @Injectable()
@@ -19,8 +19,8 @@ export class PackagingDataService {
   constructor(private http: HttpService) { }
 
 
-  getPackageType(): EmpObservable<Identifiable[]> {
-    const path = 'v4/trade/sales/packing/package-types';
+  getPackageTypes(): EmpObservable<Identifiable[]> {
+    const path = 'v4/trade/orders/pickings/package-types';
 
     return this.http.get<Identifiable[]>(path);
   }
@@ -29,7 +29,7 @@ export class PackagingDataService {
   searchPickings(query: PackagingQuery): EmpObservable<PackagingDescriptor[]> {
     Assertion.assertValue(query, 'query');
 
-    const path = 'v4/trade/orders/picking/search';
+    const path = 'v4/trade/orders/pickings/search';
 
     return this.http.post<PackagingDescriptor[]>(path, query);
   }
@@ -44,76 +44,85 @@ export class PackagingDataService {
   }
 
 
-  updateOrderPicking(orderUID: string,
-                     dataFields: InventoryOrderFields): EmpObservable<SaleOrderHolder> {
-    Assertion.assertValue(orderUID, 'orderUID');
+  updatePicking(pickingUID: string,
+                dataFields: InventoryOrderFields): EmpObservable<PackagingHolder> {
+    Assertion.assertValue(pickingUID, 'pickingUID');
     Assertion.assertValue(dataFields, 'dataFields');
 
-    const path = `v4/trade/sales/packing/${orderUID}/picking`;
+    const path = `v4/trade/orders/pickings/${pickingUID}`;
 
-    return this.http.put<SaleOrderHolder>(path, dataFields);
+    return this.http.put<PackagingHolder>(path, dataFields);
   }
 
 
-  createPackingItem(orderUID: string,
-                    dataFields: PackingItemFields): EmpObservable<SaleOrderHolder> {
-    Assertion.assertValue(orderUID, 'orderUID');
-    Assertion.assertValue(dataFields, 'dataFields');
+  supplyPicking(pickingUID: string): EmpObservable<PackagingHolder> {
+    Assertion.assertValue(pickingUID, 'pickingUID');
 
-    const path = `v4/trade/sales/packing/${orderUID}/packing-item`;
+    const path = `v4/trade/orders/pickings/${pickingUID}/supply`;
 
-    return this.http.post<SaleOrderHolder>(path, dataFields);
+    return this.http.post<PackagingHolder>(path);
   }
 
 
-  updatePackingItem(orderUID: string,
+  createPackingItem(pickingUID: string,
+                    dataFields: PackingItemFields): EmpObservable<PackagingHolder> {
+    Assertion.assertValue(pickingUID, 'pickingUID');
+    Assertion.assertValue(dataFields, 'dataFields');
+
+    const path = `v4/trade/orders/pickings/${pickingUID}/packing-items`;
+
+    return this.http.post<PackagingHolder>(path, dataFields);
+  }
+
+
+  updatePackingItem(pickingUID: string,
                     packingItemUID: string,
-                    dataFields: PackingItemFields): EmpObservable<SaleOrderHolder> {
-    Assertion.assertValue(orderUID, 'orderUID');
+                    dataFields: PackingItemFields): EmpObservable<PackagingHolder> {
+    Assertion.assertValue(pickingUID, 'pickingUID');
     Assertion.assertValue(packingItemUID, 'packingItemUID');
     Assertion.assertValue(dataFields, 'dataFields');
 
 
-    const path = `v4/trade/sales/packing/${orderUID}/packing-item/${packingItemUID}`;
+    const path = `v4/trade/orders/pickings/${pickingUID}/packing-items/${packingItemUID}`;
 
-    return this.http.put<SaleOrderHolder>(path, dataFields);
+    return this.http.put<PackagingHolder>(path, dataFields);
   }
 
 
-  deletePackingItem(orderUID: string,
-                    packingItemUID: string): EmpObservable<SaleOrderHolder> {
+  deletePackingItem(pickingUID: string,
+                    packingItemUID: string): EmpObservable<PackagingHolder> {
+    Assertion.assertValue(pickingUID, 'pickingUID');
     Assertion.assertValue(packingItemUID, 'packingItemUID');
 
-    const path = `v4/trade/sales/packing/${orderUID}/packing-item/${packingItemUID}`;
+    const path = `v4/trade/orders/pickings/${pickingUID}/packing-items/${packingItemUID}`;
 
-    return this.http.delete<SaleOrderHolder>(path);
+    return this.http.delete<PackagingHolder>(path);
   }
 
 
-  createPackingItemEntry(orderUID: string,
+  assignPackingItemEntry(pickingUID: string,
                          packingItemUID: string,
-                         entryFields: PackingOrderItemField): EmpObservable<SaleOrderHolder> {
-    Assertion.assertValue(orderUID, 'orderUID');
+                         dataFields: PackingOrderItemFields): EmpObservable<PackagingHolder> {
+    Assertion.assertValue(pickingUID, 'pickingUID');
     Assertion.assertValue(packingItemUID, 'packingItemUID');
-    Assertion.assertValue(entryFields, 'entryFields');
+    Assertion.assertValue(dataFields, 'dataFields');
 
-    const path = `v4/trade/sales/packing/${orderUID}/packing-item/${packingItemUID}`;
+    const path = `v4/trade/orders/pickings/${pickingUID}/packing-items/${packingItemUID}/entries`;
 
-    return this.http.post<SaleOrderHolder>(path, entryFields);
+    return this.http.post<PackagingHolder>(path, dataFields);
   }
 
 
-  removePackingItemEntry(orderUID: string,
+  removePackingItemEntry(pickingUID: string,
                          packingItemUID: string,
-                         packingItemEntryUID: string): EmpObservable<SaleOrderHolder> {
-    Assertion.assertValue(orderUID, 'orderUID');
+                         packingItemEntryUID: string): EmpObservable<PackagingHolder> {
+    Assertion.assertValue(pickingUID, 'pickingUID');
     Assertion.assertValue(packingItemUID, 'packingItemUID');
     Assertion.assertValue(packingItemEntryUID, 'packingItemEntryUID');
 
-    const path = `v4/trade/sales/packing/${orderUID}/packing-item/` +
-      `${packingItemUID}/${packingItemEntryUID}`;
+    const path = `v4/trade/orders/pickings/${pickingUID}/packing-items/${packingItemUID}/entries/${packingItemEntryUID}`;
 
-    return this.http.delete<SaleOrderHolder>(path);
+    return this.http.delete<PackagingHolder>(path);
   }
 
 }

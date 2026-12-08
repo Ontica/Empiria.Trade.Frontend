@@ -7,17 +7,17 @@
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PickingTabbedViewComponent } from './picking-tabbed-view.component';
+import { PackagingTabbedViewComponent } from './packaging-tabbed-view.component';
 
-describe('PickingTabbedViewComponent', () => {
-  let component: PickingTabbedViewComponent;
-  let fixture: ComponentFixture<PickingTabbedViewComponent>;
+describe('PackagingTabbedViewComponent', () => {
+  let component: PackagingTabbedViewComponent;
+  let fixture: ComponentFixture<PackagingTabbedViewComponent>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [PickingTabbedViewComponent]
+      declarations: [PackagingTabbedViewComponent]
     });
-    fixture = TestBed.createComponent(PickingTabbedViewComponent);
+    fixture = TestBed.createComponent(PackagingTabbedViewComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

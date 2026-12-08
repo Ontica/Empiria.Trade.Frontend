@@ -11,10 +11,10 @@ import { Assertion, EventInfo } from '@app/core';
 
 import { sendEvent } from '@app/shared/utils';
 
-import { EmptyPacking, PackingOrderItemField, Packing, PackingItem, PackingItemFields,
-         SaleOrderHolder } from '@app/models';
+import { EmptyPacking, PackingOrderItemFields, Packing, PackingItem, PackingItemFields,
+         PackagingHolder } from '@app/models';
 
-import { PackagingDataService, SalesDataService } from '@app/data-services';
+import { PackagingDataService } from '@app/data-services';
 
 import { PackingStatusEventType } from './packing-status.component';
 
@@ -38,7 +38,7 @@ export enum PackingViewEventType {
 })
 export class PackingViewComponent {
 
-  @Input() orderUID: string = '';
+  @Input() pickingUID: string = '';
 
   @Input() packing: Packing = EmptyPacking;
 
@@ -61,8 +61,7 @@ export class PackingViewComponent {
   hasError = false;
 
 
-  constructor(private packagingData: PackagingDataService,
-              private salesData: SalesDataService) { }
+  constructor(private packagingData: PackagingDataService) { }
 
 
   get packingValid(): Packing {
@@ -72,15 +71,12 @@ export class PackingViewComponent {
 
   onPackingStatusEvent(event: EventInfo) {
     switch (event.type as PackingStatusEventType) {
-
       case PackingStatusEventType.VIEW_STATUS_CLICKED:
         this.displayMissingItemsModal = true;
         return;
-
       case PackingStatusEventType.SEND_PACKING_CLICKED:
-        this.supplyOrder(this.orderUID);
+        this.supplyPicking(this.pickingUID);
         return;
-
       default:
         console.log(`Unhandled user interface event ${event.type}`);
         return;
@@ -89,63 +85,51 @@ export class PackingViewComponent {
 
 
   onPackingItemsTableEvent(event: EventInfo) {
-
     switch (event.type as PackingItemsTableEventType) {
-
       case PackingItemsTableEventType.CREATE_ITEM_CLICKED:
         // if(this.orderPacking.missingItems.length > 0) {
         this.setDisplayPackingItemEditor(null, true);
         // }
         return;
-
       case PackingItemsTableEventType.ITEM_CLICKED:
         Assertion.assertValue(event.payload.packingItem, 'event.payload.packingItem');
         if (this.canEdit) {
           this.setDisplayPackingItemEditor(event.payload.packingItem as PackingItem);
         }
         return;
-
       case PackingItemsTableEventType.ITEM_ENTRIES_CLICKED:
         Assertion.assertValue(event.payload.packingItem, 'event.payload.packingItem');
         this.setDisplayPackingItemEntriesEditor(event.payload.packingItem as PackingItem, true);
         return;
-
       case PackingItemsTableEventType.DELETE_ITEM_CLICKED:
         Assertion.assertValue(event.payload.packingItem.uid, 'event.payload.packingItem.uid');
-        this.deletePackingItem(this.orderUID,
+        this.deletePackingItem(this.pickingUID,
                                event.payload.packingItem.uid);
         return;
-
       default:
         console.log(`Unhandled user interface event ${event.type}`);
         return;
     }
-
   }
 
 
   onPackingItemEditorEvent(event: EventInfo) {
-
     switch (event.type as PackingItemEditorEventType) {
-
       case PackingItemEditorEventType.CLOSE_MODAL_CLICKED:
         this.setDisplayPackingItemEditor(null);
         return;
-
       case PackingItemEditorEventType.CREATE_ENTRY:
         Assertion.assertValue(event.payload.packingItem, 'event.payload.packingItem');
-        this.createPackingItem(this.orderUID,
+        this.createPackingItem(this.pickingUID,
                                event.payload.packingItem as PackingItemFields);
         return
-
       case PackingItemEditorEventType.UPDATE_ENTRY:
         Assertion.assertValue(event.payload.packingItemUID, 'event.payload.packingItemUID');
         Assertion.assertValue(event.payload.packingItem, 'event.payload.packingItem');
-        this.updatePackingItem(this.orderUID,
+        this.updatePackingItem(this.pickingUID,
                                event.payload.packingItemUID,
                                event.payload.packingItem as PackingItemFields);
         return
-
       default:
         console.log(`Unhandled user interface event ${event.type}`);
         return;
@@ -155,31 +139,25 @@ export class PackingViewComponent {
 
 
   onPackingItemEntriesEditorEvent(event: EventInfo) {
-
     switch (event.type as PackingItemEntriesEditorEventType) {
-
       case PackingItemEntriesEditorEventType.CLOSE_MODAL_CLICKED:
         this.setDisplayPackingItemEntriesEditor(null, false);
         return;
-
       case PackingItemEntriesEditorEventType.ASSIGN_ENTRY_ITEM:
         Assertion.assertValue(event.payload.entry, 'event.payload.entry');
-        this.assignPackingItemEntry(this.orderUID, this.selectedPackingItem.uid,
-          event.payload.entry as PackingOrderItemField);
+        this.assignPackingItemEntry(this.pickingUID, this.selectedPackingItem.uid,
+          event.payload.entry as PackingOrderItemFields);
         return;
-
       case PackingItemEntriesEditorEventType.REMOVE_ENTRY_ITEM:
         Assertion.assertValue(event.payload.packingOrderItem, 'event.payload.packingOrderItem');
         Assertion.assertValue(event.payload.packingOrderItem.uid, 'event.payload.packingOrderItem.uid');
-        this.removePackingItemEntry(this.orderUID, this.selectedPackingItem.uid,
+        this.removePackingItemEntry(this.pickingUID, this.selectedPackingItem.uid,
           event.payload.packingOrderItem.uid);
         return;
-
       default:
         console.log(`Unhandled user interface event ${event.type}`);
         return;
     }
-
   }
 
 
@@ -188,10 +166,10 @@ export class PackingViewComponent {
   }
 
 
-  private createPackingItem(orderUID: string, packingItemFields: PackingItemFields) {
+  private createPackingItem(pickingUID: string, dataFields: PackingItemFields) {
     this.submitted = true;
 
-    this.packagingData.createPackingItem(orderUID, packingItemFields)
+    this.packagingData.createPackingItem(pickingUID, dataFields)
       .firstValue()
       .then(x => {
         this.resolvePackingItemUpdated(x);
@@ -201,70 +179,70 @@ export class PackingViewComponent {
   }
 
 
-  private updatePackingItem(orderUID: string, packingItemUID: string, packingItemFields: PackingItemFields) {
+  private updatePackingItem(pickingUID: string, packingItemUID: string, packingItemFields: PackingItemFields) {
     this.submitted = true;
 
-    this.packagingData.updatePackingItem(orderUID, packingItemUID, packingItemFields)
+    this.packagingData.updatePackingItem(pickingUID, packingItemUID, packingItemFields)
       .firstValue()
       .then(x => this.resolvePackingItemUpdated(x))
       .finally(() => this.submitted = false);
   }
 
 
-  private deletePackingItem(orderUID: string, packingItemUID: string) {
+  private deletePackingItem(pickingUID: string, packingItemUID: string) {
     this.submitted = true;
 
-    this.packagingData.deletePackingItem(orderUID, packingItemUID)
+    this.packagingData.deletePackingItem(pickingUID, packingItemUID)
       .firstValue()
       .then(x => this.resolvePackingItemUpdated(x))
       .finally(() => this.submitted = false);
   }
 
 
-  private assignPackingItemEntry(orderUID: string, packingItemUID: string, entryFields: PackingOrderItemField) {
+  private assignPackingItemEntry(pickingUID: string, packingItemUID: string, dataFields: PackingOrderItemFields) {
     this.submitted = true;
 
-    this.packagingData.createPackingItemEntry(orderUID, packingItemUID, entryFields)
+    this.packagingData.assignPackingItemEntry(pickingUID, packingItemUID, dataFields)
       .firstValue()
       .then(x => this.resolvePackingItemEntryUpdated(x))
       .finally(() => this.submitted = false);
   }
 
 
-  private removePackingItemEntry(orderUID: string, packingItemUID: string, packingItemEntryUID: string) {
+  private removePackingItemEntry(pickingUID: string, packingItemUID: string, packingItemEntryUID: string) {
     this.submitted = true;
 
-    this.packagingData.removePackingItemEntry(orderUID, packingItemUID, packingItemEntryUID)
+    this.packagingData.removePackingItemEntry(pickingUID, packingItemUID, packingItemEntryUID)
       .firstValue()
       .then(x => this.resolvePackingItemEntryUpdated(x))
       .finally(() => this.submitted = false);
   }
 
 
-  private supplyOrder(orderUID: string) {
+  private supplyPicking(pickingUID: string) {
     this.submitted = true;
 
-    this.salesData.supplyOrder(orderUID)
+    this.packagingData.supplyPicking(pickingUID)
       .firstValue()
-      .then(x => sendEvent(this.packingViewEvent, PackingViewEventType.ORDER_SUPPLIED, { order: x }))
+      .then(x => sendEvent(this.packingViewEvent, PackingViewEventType.ORDER_SUPPLIED, { data: x }))
       .finally(() => this.submitted = false);
   }
 
 
-  private resolvePackingItemUpdated(order: SaleOrderHolder) {
+  private resolvePackingItemUpdated(order: PackagingHolder) {
     this.resolvePackingItemEntryUpdated(order);
     this.closeEditors();
   }
 
 
-  private resolvePackingItemEntryUpdated(order: SaleOrderHolder) {
+  private resolvePackingItemEntryUpdated(order: PackagingHolder) {
     this.refreshPackingItemEntriesEditor(order.packing.packagedItems);
     this.emitPackingUpdated(order);
   }
 
 
-  private emitPackingUpdated(order: SaleOrderHolder) {
-    sendEvent(this.packingViewEvent, PackingViewEventType.PACKING_UPDATED, { order });
+  private emitPackingUpdated(data: PackagingHolder) {
+    sendEvent(this.packingViewEvent, PackingViewEventType.PACKING_UPDATED, { data });
   }
 
 

@@ -202,7 +202,7 @@ export interface SaleOrderActions {
 }
 
 
-export interface SaleOrderItem extends SaleOrderItemData {
+export interface SaleOrderItem extends OrderItemData {
   orderItemUID: string;
   product: Product;
   presentation: Presentation;
@@ -218,7 +218,7 @@ export interface SaleOrderItem extends SaleOrderItemData {
 }
 
 
-export interface SaleOrderItemData {
+export interface OrderItemData {
   orderItemUID: string;
   product: Product;
   presentation: Presentation;

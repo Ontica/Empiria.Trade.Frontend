@@ -115,15 +115,6 @@ export class SalesDataService {
   }
 
 
-  supplyOrder(orderUID: string): EmpObservable<SaleOrderHolder> {
-    Assertion.assertValue(orderUID, 'orderUID');
-
-    const path = `v4/trade/sales/orders/${orderUID}/supply`;
-
-    return this.http.post<SaleOrderHolder>(path);
-  }
-
-
   cancelOrder(orderUID: string): EmpObservable<SaleOrderHolder> {
     Assertion.assertValue(orderUID, 'orderUID');
 

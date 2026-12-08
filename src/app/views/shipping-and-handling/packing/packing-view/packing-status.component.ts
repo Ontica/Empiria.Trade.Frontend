@@ -9,7 +9,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 import { EventInfo } from '@app/core';
 
-import { sendEvent } from '@app/shared/utils';
+import { sendEvent, sendEventIf } from '@app/shared/utils';
 
 import { MessageBoxService } from '@app/shared/services';
 
@@ -69,11 +69,7 @@ export class PackingStatusComponent {
 
     this.messageBox.confirm(message, title)
       .firstValue()
-      .then(x => {
-        if (x) {
-          sendEvent(this.packingStatusEvent, PackingStatusEventType.SEND_PACKING_CLICKED);
-        }
-      });
+      .then(x => sendEventIf(x, this.packingStatusEvent, PackingStatusEventType.SEND_PACKING_CLICKED));
   }
 
 }

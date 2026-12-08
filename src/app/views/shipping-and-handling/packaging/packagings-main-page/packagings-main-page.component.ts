@@ -16,16 +16,16 @@ import { PackagingDataService } from '@app/data-services';
 import { EmptySalesOrdersQuery, SalesOrdersQuery, PackagingHolder, EmptyPackagingHolder, PackagingQuery,
          mapPackagingDescriptorFromPackagingHolder, PackagingDescriptor } from '@app/models';
 
-import { PickingsExplorerEventType } from '../pickings-explorer/pickings-explorer.component';
+import { PickingsExplorerEventType } from '../../picking/pickings-explorer/pickings-explorer.component';
 
-import { PickingTabbedViewEventType } from '../picking-tabbed-view/picking-tabbed-view.component';
+import { PackagingTabbedViewEventType } from '../packaging-tabbed-view/packaging-tabbed-view.component';
 
 
 @Component({
-  selector: 'emp-trade-pickings-main-page',
-  templateUrl: './pickings-main-page.component.html',
+  selector: 'emp-trade-packagings-main-page',
+  templateUrl: './packagings-main-page.component.html',
 })
-export class PickingsMainPageComponent {
+export class PackagingsMainPageComponent {
 
   isLoading = false;
 
@@ -68,12 +68,12 @@ export class PickingsMainPageComponent {
   }
 
 
-  onPickingTabbedViewEvent(event: EventInfo) {
-    switch (event.type as PickingTabbedViewEventType) {
-      case PickingTabbedViewEventType.CLOSE_BUTTON_CLICKED:
+  onPackagingTabbedViewEvent(event: EventInfo) {
+    switch (event.type as PackagingTabbedViewEventType) {
+      case PackagingTabbedViewEventType.CLOSE_BUTTON_CLICKED:
         this.setSelectedData(EmptyPackagingHolder());
         return;
-      case PickingTabbedViewEventType.UPDATED:
+      case PackagingTabbedViewEventType.UPDATED:
         Assertion.assertValue(event.payload.dataUID, 'event.payload.dataUID');
         this.refreshSelectedData(event.payload.dataUID);
         return;

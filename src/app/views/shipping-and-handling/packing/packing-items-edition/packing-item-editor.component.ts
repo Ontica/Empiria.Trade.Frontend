@@ -36,7 +36,7 @@ interface PackingItemFormModel extends FormGroup<{
 })
 export class PackingItemEditorComponent implements OnChanges, OnInit {
 
-  @Input() orderUID = '';
+  @Input() pickingUID = '';
 
   @Input() packingItem: PackingItem = null;
 
@@ -96,7 +96,7 @@ export class PackingItemEditorComponent implements OnChanges, OnInit {
   private loadDataList() {
     this.isLoading = true;
 
-    this.packagingData.getPackageType()
+    this.packagingData.getPackageTypes()
       .subscribe(x => {
         this.packageTypeList = x;
         this.isLoading = false;
@@ -131,7 +131,7 @@ export class PackingItemEditorComponent implements OnChanges, OnInit {
     const formModel = this.form.getRawValue();
 
     const data: PackingItemFields = {
-      orderUID: this.orderUID,
+      pickingUID: this.pickingUID,
       packageID: formModel.packageID ?? '',
       packageTypeUID: formModel.packageTypeUID ?? '',
     };

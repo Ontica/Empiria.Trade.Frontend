@@ -28,6 +28,7 @@
 
 
 <emp-trade-packing-item-editor *ngIf="displayPackingItemEditor"
+  [pickingUID]="pickingUID"
   [packingItem]="selectedPackingItem"
   (packingItemEditorEvent)="onPackingItemEditorEvent($event)">
 

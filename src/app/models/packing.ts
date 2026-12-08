@@ -13,7 +13,7 @@ import { Presentation, Product, Vendor } from './product';
 
 import { EmptyInventoryPicking, InventoryPicking } from './inventory-orders';
 
-import { EmptySaleOrderData, SaleOrderData, SaleOrderItem, SaleOrderItemData } from './sales-orders';
+import { EmptySaleOrderData, SaleOrderData, SaleOrderItem, OrderItemData } from './sales-orders';
 
 import { OrdersQuery } from './orders';
 
@@ -111,7 +111,7 @@ export interface PackingItem {
 
 
 export interface PackingItemFields {
-  orderUID: string;
+  pickingUID: string;
   packageID: string;
   packageTypeUID: string;
 }
@@ -129,18 +129,19 @@ export interface PackingOrderItem {
 }
 
 
-export interface MissingItem extends SaleOrderItemData {
+export interface MissingItem extends OrderItemData {
   orderItemUID: string;
   product: Product;
   presentation: Presentation;
   vendor: Vendor;
   quantity: number;
+
   warehouses: Warehouse[];
   warehouseBins: WarehouseBin[];
 }
 
 
-export interface PackingOrderItemField {
+export interface PackingOrderItemFields {
   orderItemUID: string;
   warehouseBinUID: string;
   warehouseUID?: string;

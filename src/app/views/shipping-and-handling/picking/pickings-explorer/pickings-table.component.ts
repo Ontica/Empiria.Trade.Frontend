@@ -39,8 +39,8 @@ export class PickingsTableComponent implements OnChanges {
 
   @Output() pickingsTableEvent = new EventEmitter<EventInfo>();
 
-  displayedColumns = ['orderNumber', 'orderTime', 'pickingNumber', 'customerName', 'statusName',
-                      'salesAgentName', 'weight', 'totalPackages'];
+  displayedColumns = ['orderNumber', 'orderTime', 'pickingNumber', 'customerName', 'salesAgentName',
+                      'statusName', 'weight', 'totalPackages'];
 
   dataSource: TableVirtualScrollDataSource<PackagingDescriptor>;
 

@@ -11,7 +11,7 @@ import { EventInfo } from '@app/core';
 
 import { ArrayLibrary, empExpandCollapse, sendEvent } from '@app/shared/utils';
 
-import { MissingItem, PackingOrderItemField, WarehouseBin } from '@app/models';
+import { MissingItem, PackingOrderItemFields, WarehouseBin } from '@app/models';
 
 export enum MissingItemLocationEventType {
   ASSIGN_ITEM_CLICKED = 'MissingItemLocationComponent.Event.AssignItemClicked',
@@ -55,7 +55,7 @@ export class MissingItemLocationComponent implements OnChanges {
   onAssignItemClicked() {
     if (this.quantityHasValue && !this.isQuantityInvalid) {
 
-      const entry: PackingOrderItemField = {
+      const entry: PackingOrderItemFields = {
         orderItemUID: this.missingItem.orderItemUID,
         warehouseBinUID: this.warehouseBin.uid,
         quantity: this.quantity,

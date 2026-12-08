@@ -14,11 +14,11 @@
 
   </emp-trade-pickings-explorer>
 
-  <emp-trade-picking-tabbed-view *ngIf="displayTabbedView"
+  <emp-trade-packaging-tabbed-view *ngIf="displayTabbedView"
     class="secondary priority"
     [data]="selectedData"
-    (pickingTabbedViewEvent)="onPickingTabbedViewEvent($event)">
+    (packagingTabbedViewEvent)="onPackagingTabbedViewEvent($event)">
 
-  </emp-trade-picking-tabbed-view>
+  </emp-trade-packaging-tabbed-view>
 
 </div>

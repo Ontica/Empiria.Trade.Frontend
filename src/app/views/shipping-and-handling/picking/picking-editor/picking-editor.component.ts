@@ -13,9 +13,11 @@ import { sendEvent } from '@app/shared/utils';
 
 import { MessageBoxService } from '@app/shared/services';
 
+import { SkipIf } from '@app/shared/decorators';
+
 import { PackagingDataService } from '@app/data-services';
 
-import { EmptyPacking, InventoryOrderFields, SaleOrderHolder, SaleOrderItem, Packing } from '@app/models';
+import { EmptyPacking, InventoryOrderFields, SaleOrderItem, Packing } from '@app/models';
 
 import {
   InventoryOrderHeaderEventType
@@ -34,7 +36,7 @@ export enum PickingEditorEventType {
 })
 export class PickingEditorComponent {
 
-  @Input() orderUID: string = '';
+  @Input() pickingUID: string = '';
 
   @Input() packing: Packing = EmptyPacking;
 
@@ -55,11 +57,9 @@ export class PickingEditorComponent {
 
   onPackingStatusEvent(event: EventInfo) {
     switch (event.type as PackingStatusEventType) {
-
       case PackingStatusEventType.VIEW_ITEMS_CLICKED:
         this.messageBox.showInDevelopment('Ver productos', this.items);
         return;
-
       default:
         console.log(`Unhandled user interface event ${event.type}`);
         return;
@@ -67,17 +67,13 @@ export class PickingEditorComponent {
   }
 
 
+  @SkipIf('submitted')
   onInventoryOrderHeaderEvent(event: EventInfo) {
-    if (this.submitted) {
-      return;
-    }
-
     switch (event.type as InventoryOrderHeaderEventType) {
       case InventoryOrderHeaderEventType.UPDATE:
         Assertion.assertValue(event.payload.dataFields, 'event.payload.dataFields');
-        this.updateOrderPicking(event.payload.dataFields as InventoryOrderFields);
+        this.updatePicking(event.payload.dataFields as InventoryOrderFields);
         return;
-
       default:
         console.log(`Unhandled user interface event ${event.type}`);
         return;
@@ -85,19 +81,13 @@ export class PickingEditorComponent {
   }
 
 
-  private updateOrderPicking(dataFields: InventoryOrderFields) {
+  private updatePicking(dataFields: InventoryOrderFields) {
     this.submitted = true;
 
-    this.packagingData.updateOrderPicking(this.orderUID, dataFields)
+    this.packagingData.updatePicking(this.pickingUID, dataFields)
       .firstValue()
-      .then(x => this.resolveUpdateOrderPicking(x))
+      .then(x => sendEvent(this.pickingEditorEvent, PickingEditorEventType.PICKING_UPDATED, { data: x }))
       .finally(() => this.submitted = false);
-  }
-
-
-  private resolveUpdateOrderPicking(order: SaleOrderHolder) {
-    const payload = { order };
-    sendEvent(this.pickingEditorEvent, PickingEditorEventType.PICKING_UPDATED, payload);
   }
 
 }

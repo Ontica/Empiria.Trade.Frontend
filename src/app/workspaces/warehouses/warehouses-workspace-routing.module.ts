@@ -18,8 +18,8 @@ import {
 } from '@app/views/inventory/inventory-orders-main-page/inventory-orders-main-page.component';
 
 import {
-  PickingsMainPageComponent
-} from '@app/views/shipping-and-handling/picking/pickings-main-page/pickings-main-page.component';
+  PackagingsMainPageComponent
+} from '@app/views/shipping-and-handling/packaging/packagings-main-page/packagings-main-page.component';
 
 import {
   ShippingMainPageComponent
@@ -32,7 +32,7 @@ const routes: Routes = [
   {
     data: { permission: ROUTES.almacenes_surtidos.permission },
     path: ROUTES.almacenes_surtidos.path,
-    component: PickingsMainPageComponent,
+    component: PackagingsMainPageComponent,
   },
   {
     data: { permission: ROUTES.almacenes_embarques.permission },

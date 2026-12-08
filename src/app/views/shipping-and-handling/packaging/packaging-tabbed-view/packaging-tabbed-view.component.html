@@ -5,10 +5,10 @@
 
   <mat-tab-group mat-stretch-tabs="false" [(selectedIndex)]="selectedTabIndex" >
 
-    <mat-tab label="Picking" *ngIf="data.actions.show.pickingData">
+    <mat-tab label="Surtido" *ngIf="data.actions.show.pickingData">
 
       <emp-trade-picking-editor
-        [orderUID]="data.orderData.uid"
+        [pickingUID]="data.packing.picking.uid"
         [packing]="data.packing"
         [items]="data.items"
         [canEdit]="data.actions.can.editPicking"
@@ -18,10 +18,10 @@
 
     </mat-tab>
 
-    <mat-tab label="Packing" *ngIf="data.actions.show.packingData">
+    <mat-tab label="Empaquetado" *ngIf="data.actions.show.packingData">
 
       <emp-trade-packing-view
-        [orderUID]="data.orderData.uid"
+        [pickingUID]="data.packing.picking.uid"
         [packing]="data.packing"
         [canEdit]="data.actions.can.editPacking"
         [canClose]="data.actions.can.closePacking"
