@@ -48,7 +48,7 @@ export interface PackagingDescriptor {
 
 export interface PackagingHolder {
   orderData: SaleOrderData;
-  items: SaleOrderItem[];
+  items: PickingItemLocation[];
   packing: Packing;
   actions: PackagingActions;
 }
@@ -126,6 +126,18 @@ export interface PackingOrderItem {
   warehouse: Warehouse;
   warehouseBin: WarehouseBin;
   quantity: number;
+}
+
+
+export interface PickingItemLocation extends OrderItemData {
+  orderItemUID: string;
+  product: Product;
+  presentation: Presentation;
+  vendor: Vendor;
+  quantity: number;
+
+  warehouses: Warehouse[];
+  warehouseBins: WarehouseBin[];
 }
 
 

@@ -21,3 +21,9 @@
   </emp-trade-inventory-order-header>
 
  </div>
+
+<emp-trade-picking-items-modal *ngIf="displayPickingItemsModal"
+  [items]="items"
+  (pickingItemsModalEvent)="onPickingItemsModalEvent($event)">
+
+</emp-trade-picking-items-modal>

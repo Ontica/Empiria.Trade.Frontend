@@ -22,6 +22,8 @@ import { PickingsTableComponent } from './picking/pickings-explorer/pickings-tab
 import { PackagingTabbedViewComponent } from './packaging/packaging-tabbed-view/packaging-tabbed-view.component';
 
 import { PickingEditorComponent } from './picking/picking-editor/picking-editor.component';
+import { PickingItemsModalComponent } from './picking/picking-items-modal/picking-items-modal.component';
+import { PickingItemsTableComponent } from './picking/picking-items-modal/picking-items-table.component';
 import { PackingViewComponent } from './packing/packing-view/packing-view.component';
 import { PackingStatusComponent } from './packing/packing-view/packing-status.component';
 import { PackingItemsTableComponent } from './packing/packing-view/packing-items-table.component';
@@ -77,6 +79,8 @@ import { ShippingTabbedViewComponent } from './shipping/shipping-tabbed-view/shi
     PackagingTabbedViewComponent,
 
     PickingEditorComponent,
+    PickingItemsModalComponent,
+    PickingItemsTableComponent,
     PackingViewComponent,
     PackingStatusComponent,
     PackingItemsTableComponent,

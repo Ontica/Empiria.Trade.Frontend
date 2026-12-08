@@ -1,0 +1,23 @@
+<emp-ng-modal-window [config]="{width: '958px'}">
+
+  <emp-ng-card
+    title="Productos del surtido"
+    hint="Información de todos los productos incluidos en este surtido y sus localizaciones"
+    (cardClose)="onClose()">
+
+    <div class="card-body-padding">
+
+      <div class="container-expand-all mat-elevation-z1">
+
+        <emp-trade-picking-items-table
+          [items]="items">
+
+        </emp-trade-picking-items-table>
+
+      </div>
+
+    </div>
+
+  </emp-ng-card>
+
+</emp-ng-modal-window>

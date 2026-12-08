@@ -11,19 +11,19 @@ import { Assertion, EventInfo } from '@app/core';
 
 import { sendEvent } from '@app/shared/utils';
 
-import { MessageBoxService } from '@app/shared/services';
-
 import { SkipIf } from '@app/shared/decorators';
 
 import { PackagingDataService } from '@app/data-services';
 
-import { EmptyPacking, InventoryOrderFields, SaleOrderItem, Packing } from '@app/models';
+import { EmptyPacking, InventoryOrderFields, PickingItemLocation, Packing } from '@app/models';
 
 import {
   InventoryOrderHeaderEventType
 } from '@app/views/inventory/inventory-order/inventory-order-header.component';
 
 import { PackingStatusEventType } from '../../packing/packing-view/packing-status.component';
+
+import { PickingItemsModalEventType } from '../picking-items-modal/picking-items-modal.component';
 
 
 export enum PickingEditorEventType {
@@ -40,7 +40,7 @@ export class PickingEditorComponent {
 
   @Input() packing: Packing = EmptyPacking;
 
-  @Input() items: SaleOrderItem[] = [];
+  @Input() items: PickingItemLocation[] = [];
 
   @Input() canEdit: boolean = false;
 
@@ -48,17 +48,28 @@ export class PickingEditorComponent {
 
   submitted = false;
 
+  displayPickingItemsModal = false;
 
-  constructor(private packagingData: PackagingDataService,
-              private messageBox: MessageBoxService) {
 
-  }
+  constructor(private packagingData: PackagingDataService) { }
 
 
   onPackingStatusEvent(event: EventInfo) {
     switch (event.type as PackingStatusEventType) {
       case PackingStatusEventType.VIEW_ITEMS_CLICKED:
-        this.messageBox.showInDevelopment('Ver productos', this.items);
+        this.displayPickingItemsModal = true;
+        return;
+      default:
+        console.log(`Unhandled user interface event ${event.type}`);
+        return;
+    }
+  }
+
+
+  onPickingItemsModalEvent(event: EventInfo) {
+    switch (event.type as PickingItemsModalEventType) {
+      case PickingItemsModalEventType.CLOSE_MODAL_CLICKED:
+        this.displayPickingItemsModal = false;
         return;
       default:
         console.log(`Unhandled user interface event ${event.type}`);
