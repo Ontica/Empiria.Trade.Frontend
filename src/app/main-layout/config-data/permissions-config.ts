@@ -46,6 +46,7 @@ export enum PERMISSIONS {
   ROUTE_VENTAS_PEDIDOS = 'route-ventas-pedidos',
   ROUTE_VENTAS_AUTORIZACIONES = 'route-ventas-autorizaciones',
   ROUTE_VENTAS_ENVIOS = 'route-ventas-envios',
+  ROUTE_VENTAS_FACTURACION = 'route-ventas-facturacion',
 
   FEATURE_EDICION_PEDIDOS = 'feature-edicion-pedidos',
 

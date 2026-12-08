@@ -92,7 +92,7 @@ export const ROUTES = {
   },
 
   ventas_facturacion: {
-    permission: PERMISSIONS.BLOCKED,
+    permission: PERMISSIONS.ROUTE_VENTAS_FACTURACION,
     parent: 'ventas',
     path: 'facturacion',
     fullpath: '/ventas/facturacion',
