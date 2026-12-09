@@ -11,7 +11,7 @@ import { Assertion, EventInfo } from '@app/core';
 
 import { PresentationLayer, SubscriptionHelper } from '@app/core/presentation';
 
-import { View } from '@app/main-layout';
+import { View } from '@app/data';
 
 import { MainUIStateSelector } from '@app/presentation/exported.presentation.types';
 

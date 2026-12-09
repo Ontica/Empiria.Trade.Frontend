@@ -9,18 +9,21 @@ import { Injectable } from '@angular/core';
 
 import { Router } from '@angular/router';
 
-import { MessageBoxService } from '@app/shared/services';
-
-import { LOGIN_PATH } from '@app/main-layout';
+import { LOGIN_PATH } from '@app/data';
 
 import { CLIENT_SIDE_ERROR_MESSAGE, OFFLINE_ERROR_MESSAGE, } from './error-messages';
+
+import { ApplicationAlertsService } from '../general/application-alerts.service';
+
+import { ApplicationMessageService } from '../general/application-message.service';
 
 
 @Injectable()
 export class ErrorMessageService {
 
-  constructor(private messageBox: MessageBoxService,
-              private router: Router) { }
+  constructor(private router: Router,
+              private appMessage: ApplicationMessageService,
+              private appAlerts: ApplicationAlertsService) { }
 
 
   handleOfflineError() {
@@ -30,8 +33,13 @@ export class ErrorMessageService {
 
 
   handleClientSideError(error) {
-    this.displayConsoleMessage('CLIENT SIDE ERROR', error.message);
-    this.showErrorMessage(CLIENT_SIDE_ERROR_MESSAGE);
+    if (this.isChunkLoadError(error)) {
+      this.appAlerts.handleOutdatedApp();
+    } else {
+      this.showErrorMessage(CLIENT_SIDE_ERROR_MESSAGE);
+    }
+
+    this.displayConsoleMessage('CLIENT SIDE ERROR', error?.message ?? 'Unknown client-side error');
   }
 
 
@@ -57,22 +65,28 @@ export class ErrorMessageService {
 
 
   private showErrorMessage(message: string, status?: string) {
-    if (!this.messageBox.isOpen()) {
+    if (!this.appMessage.isOpen()) {
       const statusMessage = status ? `<strong>(${status})</strong>  ` : '';
-      this.messageBox.showError(statusMessage + message)
+      this.appMessage.showError(statusMessage + message)
         .firstValue();
     }
   }
 
 
   private handle401Error(message: string) {
-    if (!this.messageBox.isOpen()) {
+    if (!this.appMessage.isOpen()) {
       const statusMessage = `<strong>(401)</strong> ${message}`;
 
-      this.messageBox.showError(statusMessage)
+      this.appMessage.showError(statusMessage)
         .firstValue()
         .then(x => this.router.navigateByUrl(LOGIN_PATH))
     }
+  }
+
+
+  private isChunkLoadError(error): boolean {
+    const message = error?.message ?? '';
+    return message.includes('Loading chunk') || message.includes('ChunkLoadError');
   }
 
 }

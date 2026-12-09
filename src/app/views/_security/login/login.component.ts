@@ -79,7 +79,7 @@ export class LoginComponent implements OnInit {
   private resolveLoginError(error: LoginErrorAction) {
     switch (error.actionType) {
       case LoginErrorActionType.ChangePassword:
-        this.emitChangePasswordRequired()
+        this.emitChangePasswordRequired();
         this.exceptionMsg = error.message;
         return;
 

@@ -5,7 +5,7 @@
  * See LICENSE.txt in the project root for complete license information.
  */
 
-import { DataTableColumn } from './_data-table';
+import { DataTableColumn } from './base/data-table';
 
 import { ReportData, ReportEntry, ReportQuery, ReportType } from './reporting';
 

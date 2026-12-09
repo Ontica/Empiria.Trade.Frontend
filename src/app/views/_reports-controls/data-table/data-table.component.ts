@@ -16,6 +16,8 @@ import { TableVirtualScrollDataSource } from 'ng-table-virtual-scroll';
 
 import { EventInfo } from '@app/core';
 
+import { SkipIfSelection } from '@app/shared/decorators';
+
 import { sendEvent } from '@app/shared/utils';
 
 import { EmptyDataTable, DataTableColumn, DataTable, DataTableEntry, DataTableColumnType, SummaryItemTypeList,
@@ -45,7 +47,7 @@ export class DataTableComponent implements OnChanges {
 
   @Input() selectedEntry: DataTableEntry = null;
 
-  @Input() selectedUID: string | null = null;
+  @Input() selectedUID: string = null;
 
   @Input() selectedFieldValue: { field: string; value: any; } = null;
 
@@ -129,6 +131,11 @@ export class DataTableComponent implements OnChanges {
   }
 
 
+  get itemSize(): number {
+    return this.columns.some(c => this.isTruncatedColumn(c)) ? 41 : 32;
+  }
+
+
   get entriesTotal(): number {
     return this.countOnlyEntries ?
       this.dataTable.entries.filter(x => EntryItemTypeList.includes(x.itemType)).length :
@@ -140,6 +147,11 @@ export class DataTableComponent implements OnChanges {
     return this.countOnlyEntries ?
       this.dataSource.filteredData.filter(x => EntryItemTypeList.includes(x.itemType)).length :
       this.dataSource.filteredData.length;
+  }
+
+
+  isTruncatedColumn(column: DataTableColumn): boolean {
+    return !!(column.truncate || ['md', 'lg'].includes(column.size));
   }
 
 
@@ -185,8 +197,8 @@ export class DataTableComponent implements OnChanges {
   }
 
 
-  onItemLinkClicked(entry: DataTableEntry) {
-    this.emitDataEntryClicked(entry);
+  onItemLinkClicked(entry: DataTableEntry, column: DataTableColumn) {
+    this.emitDataEntryClicked(entry, column);
   }
 
 
@@ -264,18 +276,15 @@ export class DataTableComponent implements OnChanges {
     return `${entriesTotal} registros encontrados`;
   }
 
-
-  private emitDataEntryClicked(entry: DataTableEntry) {
-    if (window.getSelection().toString().length <= 0) {
-      sendEvent(this.dataTableEvent, DataTableEventType.ENTRY_CLICKED, { entry });
-    }
+  @SkipIfSelection()
+  private emitDataEntryClicked(entry: DataTableEntry, column: DataTableColumn = null) {
+    sendEvent(this.dataTableEvent, DataTableEventType.ENTRY_CLICKED, { column, entry });
   }
 
 
+  @SkipIfSelection()
   private emitDeleteEntryClicked(entry: DataTableEntry) {
-    if (window.getSelection().toString().length <= 0) {
-      sendEvent(this.dataTableEvent, DataTableEventType.DELETE_ENTRY_CLICKED, { entry });
-    }
+    sendEvent(this.dataTableEvent, DataTableEventType.DELETE_ENTRY_CLICKED, { entry });
   }
 
 

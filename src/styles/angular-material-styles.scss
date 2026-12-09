@@ -243,6 +243,17 @@ table.mat-mdc-table {
       width: 60px;
     }
 
+    &.column-wrap {
+      max-width: 30%;
+      overflow: hidden;
+    }
+
+    &.column-wrap > div {
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
     &.column-action {
       text-align: center;
       width: $grid-row-height !important;
@@ -761,6 +772,20 @@ table.mat-mdc-table.emp-designer {
   color: $primary-color;
 }
 
+.menu-flex.mat-mdc-menu-panel {
+  min-height: 51px !important;
+  height: auto !important;
+  min-width: 350px !important;
+  max-width: 350px !important;
+}
+
+.menu-flex .mat-mdc-menu-item {
+  min-height: 35px !important;
+  height: auto !important;
+  min-width: 350px !important;
+  max-width: 350px !important;
+}
+
 //
 // progress bar
 //
@@ -848,6 +873,17 @@ table.mat-mdc-table.emp-designer {
     color: $control-disabled-color !important;
   }
 
+  &.checkbox-login {
+    --mdc-checkbox-selected-icon-color: #{$button-login-checkbox-color};
+    --mdc-checkbox-selected-hover-icon-color: #{$button-login-checkbox-color};
+    --mdc-checkbox-selected-focus-icon-color: #{$button-login-checkbox-color};
+    --mdc-checkbox-selected-pressed-icon-color: #{$button-login-checkbox-color};
+  }
+
+}
+
+span.checkbox-tooltip {
+  font-size: $checkbox-size;
 }
 
 //

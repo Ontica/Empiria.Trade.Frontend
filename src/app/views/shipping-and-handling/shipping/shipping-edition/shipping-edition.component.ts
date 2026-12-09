@@ -19,7 +19,7 @@ import { ShippingDataService } from '@app/data-services';
 
 import { Shipping, EmptyShipping, ShippingFieldsQuery, ShippingFields, ShippingDataFields,
          ShippingPalletWithPackages, EmptyShippingPalletWithPackages, ShippingPalletFields,
-         ShippingQueryType, DefaultShippingMethod } from '@app/models';
+         ShippingQueryType, DefaultShippingMethod, FileResource, FileType } from '@app/models';
 
 import { ShippingDataViewEventType } from '../shipping-edition/shipping-data-view.component';
 
@@ -657,12 +657,17 @@ export class ShippingEditionComponent implements OnChanges, OnInit {
 
 
   private openFilePreview(media: MediaBase, type: 'Label' | 'Order') {
+    const file: FileResource = {
+      url: media.url,
+      type: media.mediaType as FileType,
+    };
+
     if (type === 'Label') {
-      this.filePreview.open(media.url, media.mediaType); // TODO: fix label sizes: 700, 750
+      this.filePreview.open(file); // TODO: fix label sizes: 700, 750
       return;
     }
 
-    this.filePreview.open(media.url, media.mediaType);
+    this.filePreview.open(file);
   }
 
 }

@@ -17,7 +17,7 @@
 
 
 <emp-ng-export-report-modal *ngIf="selectedExportData.display"
-  [title]="selectedExportData.heading"
+  [heading]="selectedExportData.heading"
   [message]=" selectedExportData.message"
   [fileUrl]="selectedExportData.fileUrl"
   (exportReportModalEvent)="onExportReportModalEvent($event)">

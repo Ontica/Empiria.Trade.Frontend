@@ -9,7 +9,7 @@ import { DateString, Identifiable } from '@app/core';
 
 import { FileData, FileTypeAccepted } from '@app/shared/form-controls';
 
-import { FileType as ReportingFileType } from './reporting';
+import { FileType } from './base/files';
 
 export interface FieldConfig {
   show: boolean;
@@ -47,7 +47,7 @@ export interface InputDatasetsQuery {
 export interface InputDatasetType {
   name: string;
   type: string;
-  fileType: ReportingFileType;
+  fileType: FileType;
   optional: boolean;
   count: number;
   templateUrl?: string;
@@ -60,7 +60,7 @@ export interface InputDataset {
   datasetKind: string;
   elaborationDate: DateString;
   elaboratedBy: DateString;
-  fileType: ReportingFileType;
+  fileType: FileType;
   fileName: string;
   fileSize: number;
   url: string;
@@ -101,11 +101,11 @@ export function mapToFileDataFromInputDataset(data: InputDataset): FileData {
 }
 
 
-function getFileTypeFromReportingFileType(fileType: ReportingFileType) {
+function getFileTypeFromReportingFileType(fileType: FileType) {
   switch (fileType) {
-    case ReportingFileType.Csv:
+    case FileType.Csv:
       return FileTypeAccepted.csv;
-    case ReportingFileType.Excel:
+    case FileType.Excel:
       return FileTypeAccepted.excel;
     default:
       return FileTypeAccepted.all;

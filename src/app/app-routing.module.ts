@@ -7,13 +7,15 @@
 
 import { NgModule } from '@angular/core';
 
-import { Routes, RouterModule } from '@angular/router';
+import { Routes, RouterModule, Route } from '@angular/router';
 
 import { ChildRouteGuard, ParentRouteGuard } from './core';
 
-import { DEFAULT_PATH, MainLayoutComponent, NoContentComponent, ROUTES } from '@app/main-layout';
+import { APP_CONFIG, DEFAULT_PATH, ROUTES } from '@app/data';
 
-const routes: Routes = [
+import { MainLayoutComponent, NoContentComponent } from '@app/main-layout';
+
+const BASE_ROUTES: Routes = [
   //
   // Temporarily disabled for first production release
   //
@@ -77,6 +79,24 @@ const routes: Routes = [
   { path: '', redirectTo: DEFAULT_PATH, pathMatch: 'full' },
   { path: '**', component: NoContentComponent }
 ];
+
+
+const ALWAYS_AVAILABLE_PATHS: string[] = [
+  ROUTES.unauthorized.path,
+  ROUTES.security.path,
+  '',
+  '**',
+];
+
+
+const enabledRouteParents = APP_CONFIG.productProfile.enabledRouteParents ?? [];
+
+
+const routes: Routes = BASE_ROUTES.filter((route: Route) => {
+  if (ALWAYS_AVAILABLE_PATHS.includes(route.path ?? '')) return true;
+  if (!enabledRouteParents.length) return true;
+  return enabledRouteParents.includes(route.path ?? '');
+});
 
 
 @NgModule({

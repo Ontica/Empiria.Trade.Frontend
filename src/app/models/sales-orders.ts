@@ -9,7 +9,7 @@ import { DateString, Empty, Identifiable } from '@app/core';
 
 import { clone } from '@app/shared/utils';
 
-import { DataTableEntry } from './_data-table';
+import { DataTableEntry } from './base/data-table';
 
 import { Address, Contact, Party } from './contacts';
 

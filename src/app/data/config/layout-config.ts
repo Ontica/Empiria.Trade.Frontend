@@ -5,9 +5,9 @@
  * See LICENSE.txt in the project root for complete license information.
  */
 
-import { ROUTES } from '../config-data';
+import { ROUTES } from './routes-config';
 
-import { View, Layout } from '../common-models/common';
+import { View, Layout } from './common';
 
 import {
   UnauthorizedViews,
@@ -23,14 +23,7 @@ export type LAYOUT_TYPE = 'Ventas' | 'Compras' | 'Almacenes' | 'Contabilidad' | 
                           'Unauthorized';
 
 
-export const APP_VIEWS: View[] = UnauthorizedViews.concat(VentasViews,
-                                                          ComprasViews,
-                                                          AlmacenesViews,
-                                                          ContabilidadViews,
-                                                          AdministracionSistemaViews,);
-
-
-export const APP_LAYOUTS: Layout<LAYOUT_TYPE>[] = [
+export const BASE_APP_LAYOUTS: Layout<LAYOUT_TYPE>[] = [
   {
     name: 'Ventas',
     views: VentasViews,

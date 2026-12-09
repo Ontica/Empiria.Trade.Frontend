@@ -38,13 +38,17 @@ export enum ExportReportModalEventType {
 })
 export class ExportReportModalComponent implements OnInit, OnChanges {
 
-  @Input() title = 'Exportar';
+  @Input() heading = 'Exportar';
 
   @Input() message = null;
 
   @Input() fileUrl = '';
 
   @Input() readyToExport = true;
+
+  @Input() hasError = false;
+
+  @Input() errorMessage = 'Ocurrió un error al generar la exportación.';
 
   @Input() exportationTypes: ExportationType[] = [DefaultExportationType];
 

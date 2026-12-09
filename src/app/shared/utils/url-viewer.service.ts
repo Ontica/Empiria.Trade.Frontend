@@ -17,7 +17,7 @@ import { environment } from 'src/environments/environment';
 @Injectable()
 export class UrlViewerService {
 
-  constructor(private router: Router){}
+  constructor(private router: Router) { }
 
   openWindowCentered(url: string, width: number = 900, height: number = 600) {
     if (StringLibrary.isValidHttpUrl(url)) {
@@ -32,7 +32,7 @@ export class UrlViewerService {
   openRouteInNewTab(route: string, queryParams) {
     const BASE_HREF = environment.production ? '/intranet/' : ''; // ToDo: Remove this hardcoded url fragment.
 
-    const url = this.router.serializeUrl(this.router.createUrlTree([BASE_HREF + route], {queryParams}));
+    const url = this.router.serializeUrl(this.router.createUrlTree([BASE_HREF + route], { queryParams }));
     window.open(url, '_blank');
   }
 

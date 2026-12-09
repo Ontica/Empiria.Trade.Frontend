@@ -7,12 +7,12 @@
 
 import { DateString, Empty, Identifiable } from '@app/core';
 
-import { DataTableEntry } from './_data-table';
+import { DataTableEntry } from './base/data-table';
 
 import { EmptyOrderActions, Order, OrderActions, OrderHolder, OrderItem, OrderItemEntry,
          OrdersQuery } from './orders';
 
-import { EntityStatus } from './_explorer-data';
+import { EntityStatus } from './base/explorer-data';
 
 
 export interface InventoryOrdersQuery extends OrdersQuery {

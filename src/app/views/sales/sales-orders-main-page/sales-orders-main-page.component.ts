@@ -15,7 +15,7 @@ import { AppStatusStateAction } from '@app/presentation/app-data/_app-data.prese
 
 import { MainUIStateSelector } from '@app/presentation/exported.presentation.types';
 
-import { PERMISSIONS, View } from '@app/main-layout';
+import { PERMISSIONS, View } from '@app/data';
 
 import { ArrayLibrary, clone } from '@app/shared/utils';
 

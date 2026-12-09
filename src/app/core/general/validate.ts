@@ -7,11 +7,7 @@
 
 import { AbstractControl, FormGroup, ValidationErrors, ValidatorFn } from '@angular/forms';
 
-import { FormatLibrary } from '@app/shared/utils';
-
 import { Assertion } from './assertion';
-
-import { isEmpty } from '../data-types';
 
 
 export class Validate {
@@ -37,7 +33,7 @@ export class Validate {
 
 
   static isEmail(value: string): boolean {
-    if (!this.hasValue(value)) {
+    if (!Validate.hasValue(value)) {
       return false;
     }
     const regularExpresion = new RegExp(/^[_a-z0-9-]+(.[_a-z0-9-]+)*@[a-z0-9-]+(.[a-z0-9-]+)*(.[a-z]{2,4})$/);
@@ -60,7 +56,7 @@ export class Validate {
 
 
   static isPositive(control: AbstractControl): ValidationErrors | null {
-    if (typeof control.value === 'string' && FormatLibrary.stringToNumber(control.value) <= 0) {
+    if (typeof control.value === 'string' && Validate.stringToNumber(control.value) <= 0) {
       return { isPositive: true };
     }
     if (typeof control.value === 'number' && control.value <= 0) {
@@ -79,9 +75,28 @@ export class Validate {
   }
 
 
+  static digitsValue(control: AbstractControl): ValidationErrors | null {
+    const value = control.value;
+
+    if (value === null || value === undefined || value === '') {
+      return null;
+    }
+
+    if (typeof value === 'string') {
+      return /^\d+$/.test(value) ? null : { digitsValue: true };
+    }
+
+    if (typeof value === 'number') {
+      return Number.isInteger(value) && value >= 0 ? null : { digitsValue: true };
+    }
+
+    return { digitsValue: true };
+  }
+
+
   static maxCurrencyValue(max: number): ValidationErrors | null {
     return (control: AbstractControl): ValidationErrors | null => {
-      if (control.value && (FormatLibrary.stringToNumber(control.value) > max)) {
+      if (control.value && (Validate.stringToNumber(control.value) > max)) {
         return { maxCurrencyValue: true };
       }
       return null;
@@ -91,7 +106,7 @@ export class Validate {
 
   static minCurrencyValue(min: number): ValidationErrors | null {
     return (control: AbstractControl): ValidationErrors | null => {
-      if (control.value && (FormatLibrary.stringToNumber(control.value) < min)) {
+      if (control.value && (Validate.stringToNumber(control.value) < min)) {
         return { minCurrencyValue: true };
       }
       return null;
@@ -158,7 +173,7 @@ export class Validate {
         fields.forEach(field => {
           const value = control.value[field];
 
-          if (!this.hasValue(value)) {
+          if (!Validate.hasValue(value)) {
             errors[`${field}Error`] = true;
           }
         });
@@ -221,6 +236,19 @@ export class Validate {
 
       return null;
     };
+  }
+
+
+  static stringToNumber(value: string): number {
+    if (!value) {
+      return 0;
+    }
+
+    if (typeof value === 'number') {
+      return value;
+    }
+
+    return Number(value.replace(/[^0-9.-]+/g, ''));
   }
 
 }

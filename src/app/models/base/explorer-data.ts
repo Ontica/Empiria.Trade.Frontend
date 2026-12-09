@@ -7,9 +7,9 @@
 
 import { Identifiable } from '@app/core';
 
-import { PERMISSIONS } from '@app/main-layout';
+import { PERMISSIONS } from '@app/data';
 
-import { FileReport } from './reporting';
+import { FileResource } from '../base/files';
 
 
 export interface ExplorerTypeConfig<T> {
@@ -27,9 +27,12 @@ export enum EntityStatus {
   Pending      = 'Pending',
   Active       = 'Active',
   OnReview     = 'OnReview',
-  Closed       = 'Closed',
   Suspended    = 'Suspended',
   Discontinued = 'Discontinued',
+  Closed       = 'Closed',
+  Authorized   = 'Authorized',
+  Rejected     = 'Rejected',
+  Canceled     = 'Canceled',
   Deleted      = 'Deleted',
 }
 
@@ -38,33 +41,51 @@ export const EntityStatusList: Identifiable<EntityStatus>[] = [
   { uid: EntityStatus.Pending,      name: 'Pendiente' },
   { uid: EntityStatus.Active,       name: 'Activo' },
   { uid: EntityStatus.OnReview,     name: 'En revisión' },
-  { uid: EntityStatus.Closed,       name: 'Cerrado' },
   { uid: EntityStatus.Suspended,    name: 'Suspendido' },
   { uid: EntityStatus.Discontinued, name: 'Descontinuado' },
   { uid: EntityStatus.Deleted,      name: 'Eliminado' },
 ];
 
 
-export function isEntityStatusInWarning(statusName: string): boolean {
-  const status = EntityStatusList.find(x => x.name === statusName)?.uid as EntityStatus;
+const WarningStatus = [
+  'Cancelada',
+  'Descontinuada',
+  'Eliminada',
+  'Fallida',
+  'Rechazada o fallida',
+  'Rechazada',
+  'Suspendida',
 
-  return [EntityStatus.Deleted,
-          EntityStatus.Discontinued,
-          EntityStatus.Suspended].includes(status);
+  'Cancelado',
+  'Descontinuado',
+  'Eliminado',
+  'Fallido',
+  'Rechazado o fallido',
+  'Rechazado',
+  'Suspendido',
+];
+
+
+export function isErrorStatus(statusName: string): boolean {
+  if (!statusName) return false;
+  return WarningStatus.includes(statusName.trim());
 }
 
 
 export enum ExplorerOperationType {
-  excel        = 'export',
-  excelEntries = 'export-entries',
-  pdf          = 'print',
-  delete       = 'delete',
+  export        = 'export',
+  exportEntries = 'export-entries',
+  pdf           = 'print',
+  delete        = 'delete',
+  authorize     = 'authorize',
 }
+
 
 export interface ExplorerOperation extends Identifiable {
   uid: string;
   name: string;
   showConfirm?: boolean;
+  confirmTitleWithoutName?: boolean;
   isConfirmWarning?: boolean;
   confirmOperationMessage?: string;
   confirmQuestionMessage?: string;
@@ -78,12 +99,12 @@ export interface ExplorerOperationCommand {
 
 export interface ExplorerOperationResult {
   message: string;
-  file: FileReport;
+  file: FileResource;
 }
 
 
 export interface ExplorerBulkOperationData {
-  operation: ExplorerOperationType,
+  operation: ExplorerOperationType | any,
   command: ExplorerOperationCommand;
   title: string;
   message: string;
@@ -95,6 +116,30 @@ export interface BaseActions {
   canUpdate: boolean;
   canDelete: boolean;
   canEditDocuments: boolean;
+}
+
+
+export interface ExplorerDisplayedData {
+  displayedCount: number;
+  totalCount: number;
+}
+
+
+export function buildExplorerHint(queryExecuted: boolean,
+                                  dataLength: number,
+                                  customMessage?: string,
+                                  queryType?: string,
+                                  context?: string): string {
+  if (!queryExecuted) {
+    return 'Seleccionar los filtros';
+  }
+
+  const prefix = queryType ? `${queryType} - ` : '';
+  const suffix = context ? ` (${context})` : '';
+
+  return customMessage ?
+    `${prefix}${customMessage}${suffix}` :
+    `${prefix}${dataLength ?? 0} registros encontrados${suffix}`;
 }
 
 

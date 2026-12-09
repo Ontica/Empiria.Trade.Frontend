@@ -8,7 +8,7 @@
 import { Empty, Identifiable } from '@app/core';
 
 import { DataTable, DataTableColumn, DataTableColumnType, DataTableEntry,
-         DataTableQuery } from './_data-table';
+         DataTableQuery } from './base/data-table';
 
 import { MoneyAccountTransactionDescriptor } from './money-account-transactions';
 
@@ -142,6 +142,7 @@ export const MoneyAccountTransactionColumns: DataTableColumn[] = [
 
 
 export const EmptyMoneyAccountTransactionsDataTable: MoneyAccountTransactionsDataTable = {
+  query: null,
   columns: MoneyAccountTransactionColumns,
   entries: [],
 };

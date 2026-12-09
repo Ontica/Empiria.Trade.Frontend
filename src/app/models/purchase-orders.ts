@@ -7,7 +7,7 @@
 
 import { DateString, Empty, Identifiable } from '@app/core';
 
-import { DataTableEntry } from './_data-table';
+import { DataTableEntry } from './base/data-table';
 
 import { OrdersQuery, OrdersOperation, OrdersQueryType } from './orders';
 

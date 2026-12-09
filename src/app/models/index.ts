@@ -18,15 +18,17 @@
 // needed for external services interaction.
 //
 
-export * from './_access-control';
+export * from './base/access-control';
 
-export * from './_data-table';
+export * from './base/data-table';
 
-export * from './_dynamic-form-fields';
+export * from './base/dynamic-form-fields';
 
-export * from './_explorer-data';
+export * from './base/explorer-data';
 
-export * from './_operations-log';
+export * from './base/files';
+
+export * from './base/operations-log';
 
 export * from './contacts';
 

@@ -7,7 +7,9 @@
 
 import { DateString, Identifiable } from '@app/core';
 
-import { DataTable, DataTableColumn, DataTableEntry, DataTableQuery } from './_data-table';
+import { DataTable, DataTableColumn, DataTableEntry, DataTableQuery } from './base/data-table';
+
+import { FileType } from './base/files';
 
 
 export const DefaultEndDate: DateString = '2049-12-31';
@@ -27,15 +29,6 @@ export interface ReportType extends Identifiable {
 export interface FileReport {
   url: string;
   type?: FileType;
-}
-
-
-export enum FileType {
-  Excel = 'Excel',
-  Csv   = 'Csv',
-  PDF   = 'PDF',
-  Xml   = 'Xml',
-  HTML  = 'HTML',
 }
 
 

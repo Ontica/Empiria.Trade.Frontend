@@ -12,7 +12,8 @@ import { FormatLibrary } from '@app/shared/utils';
 import { FileDownloadService } from '@app/shared/services';
 
 import { DefaultFileControlConfig, FileData, FileControlActions, FileControlConfig, FileControlMenuOptions,
-         FileTypeAccepted, FileType, CsvFileTypeException, FileControlEventData } from './file-control-data';
+         FileTypeAccepted, FileTypeAllowed, CsvFileTypeException,
+         FileControlEventData } from './file-control-data';
 
 @Component({
   selector: 'emp-ng-file-control',
@@ -152,14 +153,14 @@ export class FileControlComponent implements OnChanges {
     this.acceptedFileString = this.acceptedFilesTypes.toString();
   }
 
-  private isFileTypeInConfig(type: FileType): boolean {
+  private isFileTypeInConfig(type: FileTypeAllowed): boolean {
     if (this.fileControlConfig.filesTypes.filter(x => x.toLowerCase() === type.toLowerCase()).length > 0) {
       return true;
     }
     return false;
   }
 
-  private validateAndSetAcceptedFileType(type: FileType, accepted: FileTypeAccepted) {
+  private validateAndSetAcceptedFileType(type: FileTypeAllowed, accepted: FileTypeAccepted) {
     if (this.isFileTypeInConfig(type)) {
       this.acceptedFilesTypes = [...this.acceptedFilesTypes, ...[accepted]];
     }
@@ -268,7 +269,7 @@ export class FileControlComponent implements OnChanges {
     return false;
   }
 
-  private isValidFileType(type: FileType, file: File) {
+  private isValidFileType(type: FileTypeAllowed, file: File) {
     if (this.isFileTypeInConfig(type)) {
       return true;
     }

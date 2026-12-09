@@ -24,13 +24,13 @@ export enum FileTypeAccepted {
 }
 
 
-export type FileType = 'all' | 'pdf' | 'excel' | 'csv' | 'txt' | 'image' | 'xml';
+export type FileTypeAllowed = 'all' | 'pdf' | 'excel' | 'csv' | 'txt' | 'image' | 'xml';
 
 
 export interface FileControlConfig {
   autoUpload?: boolean;
   fileName?: string;
-  filesTypes?: FileType[];
+  filesTypes?: FileTypeAllowed[];
   maxFiles?: number;
   placeholder?: string;
   placeholderReadonly?: string;

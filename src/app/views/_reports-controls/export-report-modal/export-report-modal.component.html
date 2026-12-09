@@ -1,7 +1,7 @@
 <emp-ng-modal-window [config]="{width:'542px'}">
 
   <emp-ng-card
-    [title]="title"
+    [heading]="heading"
     hint="Proceso de exportación."
     [showCardHeaderFlat]="true"
     (cardClose)="onClose()">
@@ -49,7 +49,6 @@
           <div class="fx-item-none">
 
             <button *ngIf="!working && !hasFileUrl"
-              [disabled]="!isExportButtonReady"
               [class.btn]="!isExportButtonReady"
               [class.btn-action]="isExportButtonReady"
               (click)="onExportButtonClicked()">
@@ -65,14 +64,24 @@
 
           <div class="fx-item fx-row-container fx-end fx-items-center export-file-url">
 
-            <a *ngIf="fileUrl" [href]="fileUrl" target="_blank">
-              El archivo {{selectedExportationType.fileType}} está listo. Hacer clic para descargarlo.</a>
+            <ng-container *ngIf="!hasError">
 
-            <div *ngIf="working" class="export-progress-text"
-              empNgProgressText
-              loadingText="Generando el archivo solicitado"
-              [isLoading]="working">
-            </div>
+              <a *ngIf="fileUrl" [href]="fileUrl" target="_blank">
+                El archivo {{selectedExportationType.fileType}} está listo. Hacer clic para descargarlo.</a>
+
+              <div *ngIf="working" class="export-progress-text"
+                empNgProgressText
+                loadingText="Generando el archivo solicitado"
+                [isLoading]="working">
+              </div>
+
+            </ng-container>
+
+            <ng-container *ngIf="hasError">
+
+              <span class="bold-text">{{errorMessage}}</span>
+
+            </ng-container>
 
           </div>
 

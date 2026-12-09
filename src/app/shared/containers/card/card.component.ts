@@ -15,7 +15,7 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
 })
 export class CardComponent {
 
-  @Input() title = 'Card title';
+  @Input() heading = 'Card title';
 
   @Input() hint = 'Card hint';
 
@@ -25,17 +25,40 @@ export class CardComponent {
 
   @Input() disableClose = false;
 
+  @Input() showExpand = false;
+
+  @Input() showInfo = false;
+
+  @Input() expanded = false;
+
   @Input() showCardHeaderFlat = false;
 
   @Output() cardClose = new EventEmitter<void>();
 
+  @Output() cardExpand = new EventEmitter<void>();
+
+  @Output() cardInfo = new EventEmitter<void>();
+
   @Output() cardScroll = new EventEmitter<void>();
+
 
   onClose() {
     this.cardClose.emit();
   }
 
+
+  onExpand() {
+    this.cardExpand.emit();
+  }
+
+
+  onInfo() {
+    this.cardInfo.emit();
+  }
+
+
   onWindowScroll($event) {
     this.cardScroll.emit($event.timeStamp);
   }
+
 }

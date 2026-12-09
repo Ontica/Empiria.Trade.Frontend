@@ -7,7 +7,7 @@
 
 @import '../../../styles/variables', '../../../styles/mixins';
 
-$layout-margin-size-border: $layout-margin-size * 2;
+$layout-margin-size-border: $layout-margin-size;
 $layout-margin-size-small: calc($layout-margin-size / 2);
 $min-width-left: 200px;
 $min-width-right: 200px;
@@ -41,7 +41,7 @@ $min-width-right: 200px;
     margin: 0 $layout-margin-size-border 0 $layout-margin-size;
   }
 
-  @include standard() {
+  @include layout-menu() {
     .left-section {
       min-width: auto;
       margin: 0 $layout-margin-size-small;

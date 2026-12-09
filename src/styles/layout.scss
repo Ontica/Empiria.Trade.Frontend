@@ -193,6 +193,12 @@
 .fx-wrap {
   flex-wrap: wrap;
   align-items: stretch;
+
+  &.fx-wrap-gap-half {
+    > div {
+      margin-bottom: 0.5rem;
+    }
+  }
 }
 
 //
@@ -200,22 +206,27 @@
 //
 
 .fx-start {
+  display: flex;
   justify-content: flex-start;
 }
 
 .fx-center {
+  display: flex;
   justify-content: center;
 }
 
 .fx-end {
+  display: flex;
   justify-content: flex-end;
 }
 
 .fx-space-between {
+  display: flex;
   justify-content: space-between;
 }
 
 .fx-space-around {
+  display: flex;
   justify-content: space-around;
 }
 

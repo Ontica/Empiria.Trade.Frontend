@@ -7,11 +7,11 @@
 
 import { DateString, Empty, Identifiable } from '@app/core';
 
-import { PERMISSIONS } from '@app/main-layout';
+import { PERMISSIONS } from '@app/data';
 
-import { DataTable, DataTableColumn, DataTableEntry, DataTableQuery } from './_data-table';
+import { DataTable, DataTableColumn, DataTableEntry, DataTableQuery } from './base/data-table';
 
-import { EntityStatus } from './_explorer-data';
+import { EntityStatus } from './base/explorer-data';
 
 
 export enum OrderEntriesStatus {

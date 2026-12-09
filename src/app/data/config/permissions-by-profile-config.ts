@@ -1,0 +1,58 @@
+/**
+ * @license
+ * Copyright (c) La Vía Óntica SC, Ontica LLC and contributors. All rights reserved.
+ *
+ * See LICENSE.txt in the project root for complete license information.
+ */
+
+import { PERMISSIONS, getAllPermissions } from './permissions-config';
+
+
+export const SHARED_PERMISSIONS: PERMISSIONS[] = [
+  PERMISSIONS.NOT_REQUIRED,
+];
+
+
+export const ALL_PERMISSIONS: PERMISSIONS[] = [
+  ...SHARED_PERMISSIONS,
+
+  PERMISSIONS.MODULE_ALMACENES,
+  PERMISSIONS.ROUTE_ALMACENES_INVENTARIOS,
+  PERMISSIONS.ROUTE_ALMACENES_SURTIDOS,
+  PERMISSIONS.ROUTE_ALMACENES_EMBARQUES,
+  PERMISSIONS.ROUTE_ALMACENES_REPORTES,
+  PERMISSIONS.FEATURE_EDICION_ORDENES_DE_INVENTARIO,
+
+  PERMISSIONS.MODULE_COMPRAS,
+  PERMISSIONS.ROUTE_COMPRAS_ORDENES_DE_COMPRA,
+  PERMISSIONS.FEATURE_EDICION_ORDENES_DE_COMPRA,
+
+  PERMISSIONS.MODULE_VENTAS,
+  PERMISSIONS.ROUTE_VENTAS_PEDIDOS,
+  PERMISSIONS.ROUTE_VENTAS_AUTORIZACIONES,
+  PERMISSIONS.ROUTE_VENTAS_ENVIOS,
+  PERMISSIONS.ROUTE_VENTAS_FACTURACION,
+  PERMISSIONS.FEATURE_EDICION_PEDIDOS,
+
+  PERMISSIONS.MODULE_ADMINISTRACION_DE_SISTEMA,
+  PERMISSIONS.ROUTE_CUENTAS_Y_CAJAS,
+  PERMISSIONS.ROUTE_PANEL_CONTROL,
+  PERMISSIONS.FEATURE_CAMBIAR_PASSWORD,
+  PERMISSIONS.ROUTE_CONTROL_DE_ACCESOS,
+  PERMISSIONS.FEATURE_EDICION_CONTROL_DE_ACCESOS,
+
+  PERMISSIONS.TOOL_BUSCADOR_DE_PRODUCTOS,
+];
+
+
+export function assertPermissionsCoverage() {
+  const allPermissions = getAllPermissions();
+
+  const classifiedPermissions = [...ALL_PERMISSIONS];
+
+  const missingPermissions = allPermissions.filter(x => !classifiedPermissions.includes(x as PERMISSIONS));
+
+  if (missingPermissions.length > 0) {
+    console.warn(`Unclassified permissions found: ${missingPermissions.join(', ')}`, missingPermissions);
+  }
+}

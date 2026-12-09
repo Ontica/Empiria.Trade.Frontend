@@ -23,23 +23,33 @@
 
   <div #tableContainer class="fx-item">
 
-    <cdk-virtual-scroll-viewport tvsItemSize="32" headerHeight="40" [bufferMultiplier]="0">
+    <cdk-virtual-scroll-viewport [tvsItemSize]="itemSize" headerHeight="40" [bufferMultiplier]="0">
 
       <table mat-table [dataSource]="dataSource">
 
         <ng-container *ngFor="let column of columns; let i = index" [matColumnDef]="column.field">
 
           <th mat-header-cell *matHeaderCellDef class="nowrap"
-            [ngClass]="{'text-align-right': column.type === dataTableColumnType.decimal,
+            [ngClass]="{'text-align-right': column.align === 'right' || column.type === dataTableColumnType.decimal,
+                        'text-align-center': column.align === 'center',
+                        'text-align-left': column.align === 'left',
                         'column-checkbox': column.type === dataTableColumnType.check_box,
                         'sticky-start sticky-start-width': showColumnStickyStart && i === 0 && hasItems,
                         'sticky-padding': showColumnStickyStart && i === 1 && hasItems,
                         'sticky-end': showColumnStickyEnd && i === columns.length - 1 && hasItems,
-                        'spacing-level': column.hasLevel}">
+                        'spacing-level': column.hasLevel,
+                        'column-xs': column.size === 'xs',
+                        'column-sm': column.size === 'sm',
+                        'column-md': column.size === 'md',
+                        'column-lg': column.size === 'lg',
+                        'column-fluid-xs': column.size === 'fluid-xs',
+                        'column-fluid-sm': column.size === 'fluid-sm',
+                        'column-fluid-md': column.size === 'fluid-md',
+                        'column-fluid-lg': column.size === 'fluid-lg'}">
 
             <ng-container [ngSwitch]="column.type">
               <ng-container *ngSwitchCase="dataTableColumnType.check_box">
-                <emp-ng-check-box-all title="Todos" *ngIf="hasItems"
+                <emp-ng-check-box-all *ngIf="hasItems"
                   [(selection)]="selection"
                   [values]="dataSource.data">
                 </emp-ng-check-box-all>
@@ -52,8 +62,12 @@
 
           </th>
 
-          <td mat-cell *matCellDef="let row;" [style.--level]="row.level"
-            [ngClass]="{'text-align-right': column.type === dataTableColumnType.decimal,
+          <td mat-cell *matCellDef="let row;"
+            [style.--level]="row.level"
+            [title]="column.showTooltip ? row[column.tooltipField] : ''"
+            [ngClass]="{'text-align-right': column.align === 'right' || column.type === dataTableColumnType.decimal,
+                        'text-align-center': column.align === 'center',
+                        'text-align-left': column.align === 'left',
                         'info-text': column.type === dataTableColumnType.text_highlight,
                         'italic-text': column.type === dataTableColumnType.text_italic,
                         'strikethrough-text': column.isColumnStrikethrough && row[column.fieldConditionStrikethrough],
@@ -65,35 +79,60 @@
                         'sticky-end': showColumnStickyEnd && i === columns.length - 1,
                         'spacing-level': column.hasLevel,
                         'shadow-cell': column.showShadow,
-                        'column-xs': column.size === 'xs'}">
+                        'column-xs': column.size === 'xs',
+                        'column-sm': column.size === 'sm',
+                        'column-md': column.size === 'md',
+                        'column-lg': column.size === 'lg',
+                        'column-fluid-xs': column.size === 'fluid-xs',
+                        'column-fluid-sm': column.size === 'fluid-sm',
+                        'column-fluid-md': column.size === 'fluid-md',
+                        'column-fluid-lg': column.size === 'fluid-lg'}">
 
             <ng-container [ngSwitch]="column.type">
+
               <ng-container *ngSwitchCase="dataTableColumnType.decimal">
                 {{row[column.field] | empDecimal: column.digits}}
               </ng-container>
+
               <ng-container *ngSwitchCase="dataTableColumnType.date">
                 {{row[column.field] | empDateTimeFormat}}
               </ng-container>
+
+              <ng-container *ngSwitchCase="dataTableColumnType.text">
+                <div *ngIf="isTruncatedColumn(column)"
+                  empNgTextTruncateToggle
+                  [maxLines]="2"
+                  [text]="row[column.field]">
+                  {{row[column.field]}}
+                </div>
+                <ng-container *ngIf="!isTruncatedColumn(column)">
+                  {{row[column.field]}}
+                </ng-container>
+              </ng-container>
+
               <ng-container *ngSwitchCase="dataTableColumnType.text_link">
-                <a class="item-link" (click)="onItemLinkClicked(row)">
+                <a class="item-link" (click)="onItemLinkClicked(row, column)">
                   {{row[column.field]}}
                 </a>
               </ng-container>
+
               <ng-container *ngSwitchCase="dataTableColumnType.text_link_wrap">
-                <a class="item-link wrap" (click)="onItemLinkClicked(row)">
+                <a class="item-link wrap" (click)="onItemLinkClicked(row, column)">
                   {{row[column.field]}}
                 </a>
               </ng-container>
+
               <ng-container *ngSwitchCase="dataTableColumnType.text_tag">
                 <span class="tag" [class.tag-disabled]="entryStatusDisabledList.includes(row[column.field])">
                   {{row[column.field]}}
                 </span>
               </ng-container>
+
               <ng-container *ngSwitchCase="dataTableColumnType.text_button">
                 <a *ngIf="!column.functionToShowButton ||
                          (!!column.functionToShowButton && !!column.functionToShowButton(row))"
                   class="link-highlight"
-                  (click)="onItemLinkClicked(row)">
+                  (click)="onItemLinkClicked(row, column)">
                   {{column.buttonText ?? row[column.field]}}
                 </a>
                 <span *ngIf="!!column.functionToShowButton && !column.functionToShowButton(row)"
@@ -123,8 +162,8 @@
               <ng-container *ngSwitchDefault>
                 {{row[column.field]}}
               </ng-container>
-            </ng-container>
 
+            </ng-container>
           </td>
 
         </ng-container>

@@ -5,9 +5,6 @@
  * See LICENSE.txt in the project root for complete license information.
  */
 
-
-export * from './common';
-
 export * from './menu-item';
 
 export * from './navigation-header';

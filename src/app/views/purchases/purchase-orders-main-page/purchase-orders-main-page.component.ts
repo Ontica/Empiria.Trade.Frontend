@@ -9,7 +9,7 @@ import { Component } from '@angular/core';
 
 import { Assertion, EventInfo, Identifiable, isEmpty } from '@app/core';
 
-import { PERMISSIONS } from '@app/main-layout';
+import { PERMISSIONS } from '@app/data';
 
 import { MessageBoxService } from '@app/shared/services';
 

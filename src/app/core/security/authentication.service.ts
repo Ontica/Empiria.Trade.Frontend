@@ -8,16 +8,20 @@
 import { Injectable } from '@angular/core';
 
 import { APP_CONFIG, DEFAULT_ROUTE, DEFAULT_PATH, getAllPermissions, ROUTES_LIST,
-         UNAUTHORIZED_PATH } from '@app/main-layout';
+         UNAUTHORIZED_PATH, resolvePermissionsByProfile } from '@app/data';
 
 import { ACCESS_PROBLEM_MESSAGE, INVALID_CREDENTIALS_MESSAGE,
          NOT_ACTIVE_CREDENTIALS_MESSAGE } from '../errors/error-messages';
 
 import { Assertion } from '../general/assertion';
 
+import { SecurityDataService } from './security-data.service';
+
 import { SessionService } from '../general/session.service';
 
-import { SecurityDataService } from './security-data.service';
+import { ApplicationVersionService } from '../general/application-version.service';
+
+import { PresentationState } from '../presentation';
 
 import { resolve } from '../data-types';
 
@@ -26,7 +30,6 @@ import { Principal } from './principal';
 import { FakeSessionToken, LoginErrorAction, LoginErrorActionType, LoginErrorType, PrincipalData,
          SessionToken, getFakePrincipalData } from './security-types';
 
-import { PresentationState } from '../presentation';
 
 
 @Injectable()
@@ -34,12 +37,14 @@ export class AuthenticationService {
 
   constructor(private store: PresentationState,
               private session: SessionService,
-              private securityService: SecurityDataService) { }
+              private securityService: SecurityDataService,
+              private applicationVersion: ApplicationVersionService) { }
 
 
   clearSession() {
     this.session.clearSession();
     this.store.clearValues();
+    this.applicationVersion.reset();
   }
 
 
@@ -138,15 +143,19 @@ export class AuthenticationService {
 
 
   private setSession(sessionToken: SessionToken, principalData: PrincipalData){
+    let permissions = principalData.permissions;
+
     if (!APP_CONFIG.security.enablePermissions) {
-      principalData.permissions = getAllPermissions();
+      permissions = getAllPermissions();
     }
 
-    const defaultRoute = this.getDefaultRoute(principalData.permissions);
+    permissions = resolvePermissionsByProfile(permissions);
+
+    const defaultRoute = this.getDefaultRoute(permissions);
 
     const principal = new Principal(sessionToken,
                                     principalData.identity,
-                                    principalData.permissions,
+                                    permissions,
                                     defaultRoute);
 
     this.session.setPrincipal(principal);

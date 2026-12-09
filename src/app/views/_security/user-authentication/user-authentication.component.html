@@ -15,7 +15,7 @@
           <ng-container *ngSwitchCase="AuthenticationModes.Login">
 
             <div class="authentication-section-welcome">
-              <strong>{{appLayout.data.name}}</strong>
+              <div class="bold-text">{{appLayout.data.name}}</div>
               <div class="hint">{{appLayout.data.hint}}</div>
               <div class="hint-bold" *ngIf="appLayout.data.organization">{{appLayout.data.organization}}</div>
             </div>

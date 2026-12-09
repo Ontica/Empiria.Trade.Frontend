@@ -11,7 +11,7 @@ import { MediaType } from '@app/core';
 
 import { FileDownloadService } from '@app/shared/services';
 
-import { FileType } from '@app/models';
+import { FileResource, FileType } from '@app/models';
 
 
 @Component({
@@ -21,7 +21,7 @@ import { FileType } from '@app/models';
 })
 export class FilePreviewComponent {
 
-  @Input() title: string;
+  @Input() heading: string;
 
   @Input() hint: string;
 
@@ -44,20 +44,20 @@ export class FilePreviewComponent {
 
   get isHTML(): boolean {
     return this.fileType === MediaType.html ||
-           this.fileType === FileType.HTML ||
-           this.fileType.toLowerCase() === 'html';
+      this.fileType === FileType.HTML ||
+      this.fileType.toLowerCase() === 'html';
   }
 
 
   get isPDF(): boolean {
     return this.fileType === MediaType.pdf ||
-           this.fileType === FileType.PDF ||
-           this.fileType.toLowerCase() === 'pdf';
+      this.fileType === FileType.PDF ||
+      this.fileType.toLowerCase() === 'pdf';
   }
 
 
-  open(url: string, type: string) {
-    this.setFileData(url, type);
+  open(file: FileResource) {
+    this.setFileData(file.url, file.type);
 
     if (!this.isUrlValid) {
       console.log('Invalid URL: ', this.fileUrl);

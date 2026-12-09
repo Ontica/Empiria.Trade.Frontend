@@ -13,7 +13,7 @@ import { PresentationState } from '@app/core/presentation';
 
 import { MainUIStateAction, MainUIStateSelector } from '@app/presentation/exported.presentation.types';
 
-import { PERMISSIONS, TOOL_TYPES, Tool } from '../config-data';
+import { SEARCH_TOOL_PERMISSIONS, TOOL_TYPES, Tool } from '@app/data';
 
 
 @Component({
@@ -23,7 +23,7 @@ import { PERMISSIONS, TOOL_TYPES, Tool } from '../config-data';
 })
 export class ToolbarComponent implements OnInit, OnDestroy {
 
-  permissions = PERMISSIONS;
+  SEARCH_TOOL_PERMISSIONS = SEARCH_TOOL_PERMISSIONS;
 
   displayAsideRight = false;
 

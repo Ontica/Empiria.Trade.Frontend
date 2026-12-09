@@ -7,6 +7,8 @@
 
 import { AbstractControl, FormControl, FormGroup } from '@angular/forms';
 
+import { Entity, isEmpty } from '@app/core';
+
 
 export class FormHelper {
 
@@ -76,7 +78,7 @@ export class FormHelper {
   }
 
 
-  static markcontrolsAsTouched(control: FormControl<any>) {
+  static markControlsAsTouched(control: FormControl<any>) {
     control.markAsTouched({ onlySelf: true });
   }
 
@@ -112,6 +114,26 @@ export class FormHelper {
     }
 
     return condition ? 'Buscar...' : `Seleccione ${fieldName}`;
+  }
+
+
+  static getUIDValue(value: Entity): string {
+    return isEmpty(value) ? null : value.uid;
+  }
+
+
+  static getNumberValue(value: number): number | null {
+    return typeof value === 'number' ? value : null;
+  }
+
+
+  static getPositiveNumberValue(value: number): number {
+    return typeof value === 'number' && value >= 0 ? value : null;
+  }
+
+
+  static getStringValue(value: string): string {
+    return value?.trim() ?? '';
   }
 
 }

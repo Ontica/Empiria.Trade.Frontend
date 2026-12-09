@@ -42,7 +42,7 @@
 </div>
 
 <emp-ng-export-report-modal *ngIf="displayExportModal"
-  [title]="'Exportar ' + selectedReportType?.name"
+  [heading]="'Exportar ' + selectedReportType?.name"
   [fileUrl]="fileUrl"
   [exportationTypes]="exportationTypesList"
   (exportReportModalEvent)="onExportReportModalEvent($event)">

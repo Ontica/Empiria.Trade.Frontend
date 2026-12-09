@@ -7,7 +7,7 @@
         <label for="userID">Cuenta de acceso:</label>
         <input type="text" id="userID" name="userID" autocomplete="username" class="text-box" autofocus
           formControlName="userID"
-          [class.invalid-control]="form.controls.userID.invalid && form.controls.userID.touched">
+          [class.invalid-control-authentication]="form.controls.userID.invalid && form.controls.userID.touched">
       </div>
 
       <div class="fx-item-none">
@@ -15,17 +15,16 @@
         <input [type]="showPassword ? 'text' : 'password'"
           id="password" name="password" autocomplete="current-password" class="text-box"
           formControlName="password"
-          [class.invalid-control]="form.controls.password.invalid && form.controls.password.touched">
+          [class.invalid-control-authentication]="form.controls.password.invalid && form.controls.password.touched">
       </div>
 
       <div class="fx-item-none fx-row-container fx-space-between fx-items-center">
 
         <div class="fx-item-none">
 
-          <mat-checkbox empNgStopPropagation
+          <mat-checkbox empNgStopPropagation class="checkbox-login"
             [checked]="showPassword"
-            (change)="toggleShowPassword()"
-            color="warn">
+            (change)="toggleShowPassword()">
             Mostrar contraseña
           </mat-checkbox>
 
@@ -35,6 +34,7 @@
 
           <button type="sumbit" class="btn-login"
             [class.spinner]="submitted"
+            [style.marginRight.px]="8"
             (click)="login()">
             Ingresar
           </button>
@@ -51,7 +51,7 @@
 
       </div>
 
-      <div class="fx-item-none authentication-space">
+      <div class="fx-item-none authentication-space sm-hide">
 
       </div>
 
