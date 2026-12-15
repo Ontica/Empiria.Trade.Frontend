@@ -11,11 +11,11 @@
       <div class="fx-row-container" [style.margin-right.px]="-8">
 
         <emp-ng-select #presentationSelected
+          class="emp-ng-select-tall"
           [ngClass]="presentation?.vendors.length > 1 ? 'fx-item' : 'fx-item-one'"
           [(ngModel)]="presentation"
-          [title]="presentation?.description"
           [name]="'selectPresentation'+ product.productUID"
-          [config]="{bindByValue: false, showTooltip: true}"
+          [config]="{bindByValue: false}"
           [items]="product.presentations"
           [disabled]="product.presentations.length === 1"
           bindValue="presentationUID"
@@ -23,20 +23,26 @@
           (changes)="onPresentationChanges($event)">
 
           <ng-template #labelTemplate let-item="item">
-            {{item.name}}: {{item.description}}
+            <div class="item wrap" [title]="presentation.name + ' - ' + presentation?.description">
+              <div class="item-highlight nowrap ellipsis">
+                {{item.name}}
+              </div>
+              <div class="item-text-xs primary-text nowrap ellipsis">
+                {{item.description}}
+              </div>
+            </div>
           </ng-template>
 
           <ng-template #optionTemplate let-item="item">
 
             <div class="item wrap">
 
-              <span class="item-highlight">
+              <div class="item-highlight nowrap ellipsis">
                 {{item.name}}
-              </span>
-              <br>
-              <span class="item-text-xs">
+              </div>
+              <div class="item-text-xs primary-text">
                 {{item.description}}
-              </span>
+              </div>
 
             </div>
 
@@ -65,12 +71,14 @@
 
           <div class="fx-row-container fx-space-between">
             <div class="fx-item-none">
-              <span class="text-label">Existencia:</span>
-              <span class="text-highlight">{{!vendor.stock ? '-' : (vendor.stock | number)}}</span>
+              <span class="text-label" title="Existencia">Ext.:</span>
+              <span class="text-highlight">
+                {{!vendor.stock ? '-' : (vendor.stock | number) + ' ' + (vendor.unit ?? 'N/D')}}
+              </span>
             </div>
 
             <div class="fx-item-none">
-              <span class="text-label nowrap">Precio lista:</span>
+              <span class="text-label nowrap" title="Precio de lista">P.L.:</span>
               <span class="text-highlight">{{vendor.price | empDecimal}}</span>
             </div>
           </div>

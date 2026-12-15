@@ -46,6 +46,7 @@ export interface Vendor {
   vendorProductUID: string;
   stock: number;
   price: number;
+  unit: string;
 }
 
 
@@ -62,6 +63,7 @@ export interface ProductSelection {
   presentation: ProductPresentation;
   vendor: Vendor;
   quantity: number,
+  // baseUnitQuantity: number; ????
 }
 
 

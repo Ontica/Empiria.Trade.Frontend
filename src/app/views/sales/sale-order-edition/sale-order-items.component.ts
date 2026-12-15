@@ -40,8 +40,8 @@ export class SaleOrderItemsComponent implements OnChanges {
 
   @Output() saleOrderItemsEvent = new EventEmitter<EventInfo>();
 
-  displayedColumnsDefault: string[] = ['product', 'description', 'quantity', 'unitPrice', 'salesPrice',
-    'discountPolicy', 'discount1', 'discount2', 'subtotal'];
+  displayedColumnsDefault: string[] = ['product', 'description', 'quantity', 'unitPrice', 'baseUnitQuantity',
+    'salesPrice', 'discountPolicy', 'discount1', 'discount2', 'subtotal'];
 
   displayedColumns = [...this.displayedColumnsDefault];
 

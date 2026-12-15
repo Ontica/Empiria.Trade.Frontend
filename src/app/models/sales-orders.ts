@@ -208,9 +208,10 @@ export interface SaleOrderItem extends OrderItemData {
   product: Product;
   presentation: Presentation;
   vendor: Vendor;
-  quantity: number;
 
+  quantity: number;
   unitPrice: number;
+  baseUnitQuantity: number;
   salesPrice: number;
   discountPolicy: string;
   discount1: number;
@@ -399,6 +400,7 @@ export function mapSaleOrderItemFromProductSelection(product: ProductSelection):
     quantity: product.quantity ?? null,
     unitPrice: product.vendor.price ?? null,
     salesPrice: null,
+    baseUnitQuantity: null,
     discountPolicy: null,
     discount1: null,
     discount2: null,
