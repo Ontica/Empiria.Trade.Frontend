@@ -23,6 +23,7 @@ import { SalesOrdersFilterComponent } from './sales-orders-filter/sales-orders-f
 import { SaleOrderCreatorComponent } from './sale-order/sale-order-creator.component';
 import { SaleOrderEditorComponent } from './sale-order/sale-order-editor.component';
 import { SaleOrderTabbedViewComponent } from './sale-order-tabbed-view/sale-order-tabbed-view.component';
+import { SaleOrderPrintViewComponent } from './sale-order-tabbed-view/sale-order-print-view.component';
 import { SaleOrderEditionComponent } from './sale-order-edition/sale-order-edition.component';
 import { SaleOrderHeaderComponent } from './sale-order-edition/sale-order-header.component';
 import { SaleOrderItemsComponent } from './sale-order-edition/sale-order-items.component';
@@ -53,6 +54,7 @@ import { SaleOrderProductSelectorComponent } from './sale-order-product-selector
     SaleOrderCreatorComponent,
     SaleOrderEditorComponent,
     SaleOrderTabbedViewComponent,
+    SaleOrderPrintViewComponent,
     SaleOrderEditionComponent,
     SaleOrderHeaderComponent,
     SaleOrderItemsComponent,

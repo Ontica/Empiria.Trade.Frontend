@@ -9,7 +9,8 @@ import { Injectable } from '@angular/core';
 
 import { Assertion, EmpObservable, HttpService, Identifiable } from '@app/core';
 
-import { SaleOrderHolder, OrdersDataTable, SaleOrderFields, SalesOrdersQuery } from '@app/models';
+import { SaleOrderHolder, OrdersDataTable, SaleOrderFields, SalesOrdersQuery,
+         FileResource } from '@app/models';
 
 
 @Injectable()
@@ -55,6 +56,15 @@ export class SalesDataService {
     const path = `v4/trade/sales/orders/${orderUID}/${queryType}`;
 
     return this.http.get<SaleOrderHolder>(path);
+  }
+
+
+  getOrderForPrint(orderUID: string): EmpObservable<FileResource> {
+    Assertion.assertValue(orderUID, 'orderUID');
+
+    const path = `v4/trade/sales/orders/${orderUID}/print`;
+
+    return this.http.get<FileResource>(path);
   }
 
 

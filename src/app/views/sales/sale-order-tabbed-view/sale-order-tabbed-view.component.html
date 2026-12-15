@@ -39,6 +39,15 @@
 
     </mat-tab>
 
+    <mat-tab label="Comprobante" *ngIf="order.actions.show.billData">
+
+      <emp-trade-sale-order-print-view
+        [orderUID]="order.orderData.uid">
+
+      </emp-trade-sale-order-print-view>
+
+    </mat-tab>
+
     <mat-tab label="Envío" *ngIf="showShippingTab" [disabled]="!order.actions.show.shippingData">
 
       <emp-trade-order-shipping-viewer *ngIf="order.actions.show.shippingData"

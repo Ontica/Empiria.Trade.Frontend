@@ -197,6 +197,7 @@ export interface SaleOrderActions {
     creditData: boolean;
     pickingData: boolean; // agregar este campo nuevo
     packingData: boolean;
+    billData: boolean;
     shippingData: boolean;
   };
 }
@@ -308,6 +309,7 @@ export const EmptySaleOrderActions: SaleOrderActions = {
     creditData: false,
     pickingData: false,
     packingData: false,
+    billData: false,
     shippingData: false,
   },
 };

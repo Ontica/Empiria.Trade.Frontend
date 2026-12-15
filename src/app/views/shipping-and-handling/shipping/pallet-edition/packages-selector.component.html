@@ -82,7 +82,7 @@
               <mat-checkbox empNgStopPropagation
                 [value]="package.packingItemUID"
                 [checked]="item.selection.isSelected(package.packingItemUID)"
-                [indeterminate]="packagesDisabled.includes(package.packingItemUID)"
+                [indeterminate]="shipping.actions.canEdit && packagesDisabled.includes(package.packingItemUID)"
                 [disabled]="!shipping.actions.canEdit || packagesDisabled.includes(package.packingItemUID)"
                 (change)="onSelectPackageToOrder(item, package)">
 
