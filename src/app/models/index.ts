@@ -30,11 +30,17 @@ export * from './base/files';
 
 export * from './base/operations-log';
 
+export * from './bills';
+
 export * from './contacts';
 
 export * from './customer';
 
+export * from './documents';
+
 export * from './edition-command';
+
+export * from './history';
 
 export * from './imported-data';
 

@@ -13,6 +13,8 @@ import { ROUTES } from '@app/data';
 
 import { DefaultComponent } from '@app/shared/components/default-component/default.component';
 
+import { BillsMainPageComponent } from '@app/views/billing/bills-main-page/bills-main-page.component';
+
 import {
   SalesOrdersMainPageComponent
 } from '@app/views/sales/sales-orders-main-page/sales-orders-main-page.component';
@@ -47,7 +49,7 @@ const routes: Routes = [
   {
     data: { permission: ROUTES.ventas_facturacion.permission },
     path: ROUTES.ventas_facturacion.path,
-    component: DefaultComponent,
+    component: BillsMainPageComponent,
   },
   {
     path: '',

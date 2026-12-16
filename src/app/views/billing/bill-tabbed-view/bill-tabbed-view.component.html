@@ -1,0 +1,70 @@
+<emp-ng-card
+  [heading]="title"
+  [hint]="hint"
+  (cardClose)="onCloseButtonClicked()">
+
+  <mat-tab-group mat-stretch-tabs="false" [(selectedIndex)]="selectedTabIndex" >
+
+    <mat-tab label="Comprobante">
+
+      <!-- <emp-ng-bill-editor
+        [bill]="data.bill"
+        [baseEntity]="data.baseEntity"
+        [actions]="data.actions"
+        (billEditorEvent)="onBillEditorEvent($event)">
+
+      </emp-ng-bill-editor> -->
+
+    </mat-tab>
+
+    <mat-tab label="Conceptos">
+
+      <!-- <ng-template matTabContent>
+
+        <emp-ng-bill-concepts-table
+          [concepts]="data.concepts">
+
+        </emp-ng-bill-concepts-table>
+
+      </ng-template> -->
+
+    </mat-tab>
+
+    <mat-tab label="Documentos">
+
+      <!-- <emp-ng-documents-edition
+        entityType="bills"
+        [entityUID]="data.bill.uid"
+        [documents]="data.documents"
+        [canEdit]="data.actions.canEditDocuments"
+        (documentsEditionEvent)="onDocumentsEditionEvent($event)">
+
+      </emp-ng-documents-edition> -->
+
+    </mat-tab>
+
+    <mat-tab label="Relacionados" *ngIf="data.actions.displayRelatedBills">
+
+      <!-- <emp-ng-bills-edition
+        entityType="bills"
+        [entityUID]="data.bill.uid"
+        [data]="data.relatedBills"
+        [canEdit]="data.actions.canEditRelatedBills"
+        (billsEditionEvent)="onBillsEditionEvent($event)">
+
+      </emp-ng-bills-edition> -->
+
+    </mat-tab>
+
+    <mat-tab label="Historial">
+
+      <!-- <emp-ng-history-table
+        [history]="data.history">
+
+      </emp-ng-history-table> -->
+
+    </mat-tab>
+
+  </mat-tab-group>
+
+</emp-ng-card>
