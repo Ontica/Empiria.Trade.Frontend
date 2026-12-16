@@ -5,11 +5,26 @@
  * See LICENSE.txt in the project root for complete license information.
  */
 
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+
+import { EventInfo } from '@app/core';
+
+import { sendEvent } from '@app/shared/utils';
+
+import { SkipIf } from '@app/shared/decorators';
 
 import { MessageBoxService } from '@app/shared/services';
 
 import { SalesDataService } from '@app/data-services';
+
+import { SaleOrderData } from '@app/models';
+
+import { BillGeneratorEventType } from '@app/views/billing/bill-generator/bill-generator.component';
+
+
+export enum SaleOrderPrintViewEventType {
+  BILL_GENERATED = 'SaleOrderPrintViewComponent.Event.BillGenerated',
+}
 
 @Component({
   selector: 'emp-trade-sale-order-print-view',
@@ -17,13 +32,17 @@ import { SalesDataService } from '@app/data-services';
 })
 export class SaleOrderPrintViewComponent implements OnChanges {
 
-  @Input() orderUID: string = '';
+  @Input() orderData: SaleOrderData;
+
+  @Output() saleOrderPrintViewEvent = new EventEmitter<EventInfo>();
 
   fileUrl = '';
 
   isLoading = false;
 
   hasError = false;
+
+  displayBillGenerator = false;
 
 
   constructor(private salesData: SalesDataService, private messageBox: MessageBoxService) {}
@@ -45,18 +64,37 @@ export class SaleOrderPrintViewComponent implements OnChanges {
 
 
   onGenerateBillClicked() {
-    this.messageBox.showInDevelopment('Generar factura');
+    this.displayBillGenerator = true;
+  }
+
+
+  @SkipIf('submitted')
+  onBillGeneratorEvent(event: EventInfo) {
+    switch (event.type as BillGeneratorEventType) {
+      case BillGeneratorEventType.CLOSE_MODAL_CLICKED:
+        this.displayBillGenerator = false;
+        return;
+      case BillGeneratorEventType.GENERATED:
+        this.displayBillGenerator = false;
+        this.getDataForPrint();
+        sendEvent(this.saleOrderPrintViewEvent, SaleOrderPrintViewEventType.BILL_GENERATED,
+          { orderUID: this.orderData.uid });
+        return;
+      default:
+        console.log(`Unhandled user interface event ${event.type}`);
+        return;
+    }
   }
 
 
   private getDataForPrint() {
-    if (!this.orderUID) {
+    if (!this.orderData?.uid) {
       return;
     }
 
     this.isLoading = true;
 
-    this.salesData.getOrderForPrint(this.orderUID)
+    this.salesData.getOrderForPrint(this.orderData.uid)
       .firstValue()
       .then(x => this.fileUrl = x.url)
       .catch(() => this.onFileError())

@@ -20,11 +20,14 @@ import {
   PickingEditorEventType
 } from '@app/views/shipping-and-handling/picking/picking-editor/picking-editor.component';
 
+import { SaleOrderPrintViewEventType } from './sale-order-print-view.component';
+
 
 export enum SaleOrderTabbedViewEventType {
   CLOSE_BUTTON_CLICKED = 'SaleOrderTabbedViewComponent.Event.CloseButtonClicked',
   ORDER_UPDATED        = 'SaleOrderTabbedViewComponent.Event.OrderUpdated',
   ORDER_CANCELED       = 'SaleOrderTabbedViewComponent.Event.OrderCanceled',
+  BILL_GENERATED       = 'SaleOrderTabbedViewComponent.Event.BillGenerated',
 }
 
 @Component({
@@ -93,6 +96,18 @@ export class SaleOrderTabbedViewComponent implements OnChanges {
     switch (event.type as PickingEditorEventType) {
       case PickingEditorEventType.PICKING_UPDATED:
         sendEvent(this.saleOrderTabbedViewEvent, SaleOrderTabbedViewEventType.ORDER_UPDATED, event.payload);
+        return;
+      default:
+        console.log(`Unhandled user interface event ${event.type}`);
+        return;
+    }
+  }
+
+
+  onSaleOrderPrintViewEvent(event: EventInfo) {
+    switch (event.type as SaleOrderPrintViewEventType) {
+      case SaleOrderPrintViewEventType.BILL_GENERATED:
+        sendEvent(this.saleOrderTabbedViewEvent, SaleOrderTabbedViewEventType.BILL_GENERATED, event.payload);
         return;
       default:
         console.log(`Unhandled user interface event ${event.type}`);

@@ -33,6 +33,7 @@ import { SaleOrderTotalsComponent } from './sale-order-edition/sale-order-totals
 import { SaleOrderSubmitterComponent } from './sale-order-edition/sale-order-submitter.component';
 import { SaleOrderConfirmSubmitModalComponent } from './sale-order-edition/sale-order-confirm-submit-modal.component';
 import { SaleOrderProductSelectorComponent } from './sale-order-product-selector/sale-order-product-selector.component';
+import { BillingModule } from '../billing/billing.module';
 
 
 @NgModule({
@@ -43,6 +44,7 @@ import { SaleOrderProductSelectorComponent } from './sale-order-product-selector
     AngularMaterialModule,
     SharedModule,
 
+    BillingModule,
     CustomersModule,
     OrdersModule,
     ProductsModule,

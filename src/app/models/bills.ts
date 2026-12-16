@@ -85,7 +85,14 @@ export interface BillDescriptor {
 
 
 export interface BillFields {
-
+  rfc: string;
+  nombreRazonSocial: string;
+  codigoPostalFiscal: string;
+  regimenFiscal: string;
+  usoCFDI: string;
+  correoElectronico: string;
+  metodoPago: string;
+  formaPago: string;
 }
 
 

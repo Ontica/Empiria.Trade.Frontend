@@ -43,3 +43,10 @@
   </div>
 
 </div>
+
+
+<emp-ng-bill-generator *ngIf="displayBillGenerator"
+  [orderData]="orderData"
+  (billGeneratorEvent)="onBillGeneratorEvent($event)">
+
+</emp-ng-bill-generator>

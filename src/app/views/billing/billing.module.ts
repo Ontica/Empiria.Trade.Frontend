@@ -19,6 +19,7 @@ import { BillsExplorerComponent } from './bills-explorer/bills-explorer.componen
 import { BillsFilterComponent } from './bills-explorer/bills-filter.component';
 import { BillsTableComponent } from './bills-explorer/bills-table.component';
 import { BillTabbedViewComponent } from './bill-tabbed-view/bill-tabbed-view.component';
+import { BillGeneratorComponent } from './bill-generator/bill-generator.component';
 
 
 @NgModule({
@@ -38,9 +39,11 @@ import { BillTabbedViewComponent } from './bill-tabbed-view/bill-tabbed-view.com
     BillsFilterComponent,
     BillsTableComponent,
     BillTabbedViewComponent,
+    BillGeneratorComponent,
   ],
   exports: [
     BillsMainPageComponent,
+    BillGeneratorComponent,
   ]
 })
 export class BillingModule { }

@@ -1,0 +1,159 @@
+<emp-ng-modal-window [config]="{width: '750px', maxHeight: '95vh'}">
+
+  <emp-ng-card
+    heading="Generar factura"
+    hint="Información de la factura a generar"
+    (cardClose)="onCloseButtonClicked()">
+
+    <div class="card-body-padding">
+
+      <form  empNgFormKeyDownEnter
+        [formGroup]="form" [empNgSpinnerHost]="spinner"
+        autocomplete="off" class="form-section">
+
+        <emp-ng-spinner #spinner [visible]="submitted">
+
+        </emp-ng-spinner>
+
+        <div class="fx-column-container-fill fx-gap-half">
+
+          <div class="section-title">Datos del pedido</div>
+
+          <div class="fx-row-container">
+            <div class="fx-item-third">
+              <label>No. pedido:</label>
+              <input type="text"
+                class="text-box"
+                formControlName="orderNumber">
+            </div>
+
+            <div class="fx-item-third">
+              <label>Importe (MXN):</label>
+              <emp-ng-input-numeric
+                formControlName="orderTotal"
+                [minDecimals]="2"
+                [maxDecimals]="2">
+              </emp-ng-input-numeric>
+            </div>
+
+            <div class="fx-item-third">
+              <label>Fecha:</label>
+              <emp-ng-datepicker
+                formControlName="orderTime">
+              </emp-ng-datepicker>
+            </div>
+          </div>
+
+          <div class="fx-row-container">
+            <div class="fx-item-one">
+              <label>Cliente:</label>
+              <input type="text"
+                class="text-box"
+                formControlName="customerName">
+            </div>
+          </div>
+
+          <div class="section-title">Datos del receptor</div>
+
+          <div class="fx-row-container">
+            <div class="fx-item-half">
+              <label>RFC:</label>
+              <input type="text"
+                class="text-box"
+                formControlName="rfc" maxlength="13"
+                [class.invalid-control]="formHelper.isControlInvalid(form.controls.rfc)">
+            </div>
+
+            <div class="fx-item-half">
+              <label>Código postal del domicilio fiscal:</label>
+              <input type="text" class="text-box" formControlName="codigoPostalFiscal" maxlength="5"
+                [class.invalid-control]="formHelper.isControlInvalid(form.controls.codigoPostalFiscal)">
+            </div>
+          </div>
+
+          <div class="fx-row-container">
+            <div class="fx-item-one">
+              <label>Nombre o razón social:</label>
+              <input type="text"
+                class="text-box"
+                formControlName="nombreRazonSocial"
+                [class.invalid-control]="formHelper.isControlInvalid(form.controls.nombreRazonSocial)">
+            </div>
+          </div>
+
+          <div class="fx-row-container">
+            <div class="fx-item-half">
+              <label>Régimen fiscal:</label>
+              <emp-ng-select
+                formControlName="regimenFiscal"
+                [items]="regimenFiscalList"
+                [showError]="formHelper.isControlInvalid(form.controls.regimenFiscal)">
+              </emp-ng-select>
+            </div>
+
+            <div class="fx-item-half">
+              <label>Uso del CFDI:</label>
+              <emp-ng-select
+                formControlName="usoCFDI"
+                [items]="usoCFDIList"
+                [showError]="formHelper.isControlInvalid(form.controls.usoCFDI)">
+              </emp-ng-select>
+            </div>
+          </div>
+
+          <div class="section-title">Datos de pago</div>
+
+          <div class="fx-row-container">
+            <div class="fx-item-half">
+              <label>Método de pago:</label>
+              <emp-ng-select
+                formControlName="metodoPago"
+                [items]="metodoPagoList"
+                [showError]="formHelper.isControlInvalid(form.controls.metodoPago)">
+              </emp-ng-select>
+            </div>
+
+            <div class="fx-item-half">
+              <label>Forma de pago:</label>
+              <emp-ng-select
+                formControlName="formaPago"
+                [items]="formaPagoList"
+                [showError]="formHelper.isControlInvalid(form.controls.formaPago)">
+              </emp-ng-select>
+            </div>
+          </div>
+
+          <div class="fx-row-container">
+            <div class="fx-item-one">
+              <label>Correo electrónico para envío de la factura:</label>
+              <input type="email"
+                class="text-box"
+                formControlName="correoElectronico"
+                [class.invalid-control]="formHelper.isControlInvalid(form.controls.correoElectronico)">
+            </div>
+          </div>
+
+          <mat-divider class="horizontal-slim">
+
+          </mat-divider>
+
+          <div class="fx-row-container">
+            <div class="fx-item fx-end fx-items-center">
+              <button
+                [class.btn]="!formHelper.isFormReady(form)"
+                [class.btn-action]="formHelper.isFormReady(form)"
+                (click)="onSubmitButtonClicked()">
+                Generar factura
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </emp-ng-card>
+
+</emp-ng-modal-window>

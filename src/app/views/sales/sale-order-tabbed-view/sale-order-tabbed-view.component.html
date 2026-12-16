@@ -42,7 +42,8 @@
     <mat-tab label="Comprobante" *ngIf="order.actions.show.billData">
 
       <emp-trade-sale-order-print-view
-        [orderUID]="order.orderData.uid">
+        [orderData]="order.orderData"
+        (saleOrderPrintViewEvent)="onSaleOrderPrintViewEvent($event)">
 
       </emp-trade-sale-order-print-view>
 
