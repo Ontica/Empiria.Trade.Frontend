@@ -7,7 +7,7 @@
 
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, ViewChild } from '@angular/core';
 
-import { Assertion, DateStringLibrary, EventInfo, MediaBase } from '@app/core';
+import { Assertion, DateStringLibrary, EventInfo } from '@app/core';
 
 import { ArrayLibrary, sendEvent } from '@app/shared/utils';
 
@@ -15,11 +15,13 @@ import { MessageBoxService } from '@app/shared/services';
 
 import { FilePreviewComponent } from '@app/shared/containers';
 
-import { ShippingDataService } from '@app/data-services';
+import { SkipIf } from '@app/shared/decorators';
+
+import { SalesDataService, ShippingDataService } from '@app/data-services';
 
 import { Shipping, EmptyShipping, ShippingFieldsQuery, ShippingFields, ShippingDataFields,
          ShippingPalletWithPackages, EmptyShippingPalletWithPackages, ShippingPalletFields,
-         ShippingQueryType, DefaultShippingMethod, FileResource, FileType } from '@app/models';
+         ShippingQueryType, DefaultShippingMethod, FileResource } from '@app/models';
 
 import { ShippingDataViewEventType } from '../shipping-edition/shipping-data-view.component';
 
@@ -84,8 +86,11 @@ export class ShippingEditionComponent implements OnChanges, OnInit {
 
   shippingPalletSelected: ShippingPalletWithPackages = EmptyShippingPalletWithPackages;
 
+  filePreviewHint = 'Información del envio';
+
 
   constructor(private shippingData: ShippingDataService,
+              private salesData: SalesDataService,
               private messageBox: MessageBoxService) { }
 
 
@@ -158,40 +163,30 @@ export class ShippingEditionComponent implements OnChanges, OnInit {
   }
 
 
+  @SkipIf('submitted')
   onShippingOrdersSubmitterEvent(event: EventInfo) {
-    if (this.submitted) {
-      return;
-    }
-
     switch (event.type as ShippingOrdersSubmitterEventType) {
       case ShippingOrdersSubmitterEventType.TOGGLE_EDITION_MODE_CLICKED:
         this.toggleEditionMode();
         return;
-
       case ShippingOrdersSubmitterEventType.SAVE_SHIPPING_CLICKED:
         this.validateSaveShippingToExecute(this.shippingFields);
         return;
-
       case ShippingOrdersSubmitterEventType.DELETE_SHIPPING_CLICKED:
         this.deleteShipping(this.shipping.shippingData.shippingUID);
         return;
-
       case ShippingOrdersSubmitterEventType.CLOSE_EDITION_CLICKED:
         this.closeShippingEdition(this.shipping.shippingData.shippingUID);
         return;
-
       case ShippingOrdersSubmitterEventType.CLOSE_SHIPPING_CLICKED:
         this.closeShipping(this.shipping.shippingData.shippingUID);
         return;
-
       case ShippingOrdersSubmitterEventType.PRINT_SHIPPING_LABELS_CLICKED:
-        this.openFilePreview(this.shipping.shippingData.shippingLabelsMedia, 'Label');
+        this.getLabelsForPrint(this.shipping.shippingData.shippingUID)
         return;
-
       case ShippingOrdersSubmitterEventType.PRINT_ORDERS_CLICKED:
-        this.openFilePreview(this.shipping.shippingData.billingsMedia, 'Order');
+        this.getBillsForPrint(this.shipping.shippingData.shippingUID)
         return;
-
       default:
         console.log(`Unhandled user interface event ${event.type}`);
         return;
@@ -199,34 +194,27 @@ export class ShippingEditionComponent implements OnChanges, OnInit {
   }
 
 
+  @SkipIf('submitted')
   onShippingOrdersTableEvent(event: EventInfo) {
-    if (this.submitted) {
-      return;
-    }
-
     switch (event.type as ShippingOrdersTableEventType) {
       case ShippingOrdersTableEventType.CHANGE_ORDERS:
         Assertion.assertValue(event.payload.orders, 'event.payload.orders');
         this.validateRefreshShipping(event.payload.orders);
         return;
-
       case ShippingOrdersTableEventType.ADD_ORDER:
         Assertion.assertValue(event.payload.shippingUID, 'event.payload.shippingUID');
         Assertion.assertValue(event.payload.orderUID, 'event.payload.orderUID');
         this.AddOrderToShipping(event.payload.shippingUID, event.payload.orderUID);
         return;
-
       case ShippingOrdersTableEventType.REMOVE_ORDER:
         Assertion.assertValue(event.payload.shippingUID, 'event.payload.shippingUID');
         Assertion.assertValue(event.payload.orderUID, 'event.payload.orderUID');
         this.removeOrderToShipping(event.payload.shippingUID, event.payload.orderUID);
         return;
-
       case ShippingOrdersTableEventType.PRINT_ORDER:
-        Assertion.assertValue(event.payload.media, 'event.payload.media');
-        this.openFilePreview(event.payload.media, 'Order');
+        Assertion.assertValue(event.payload.orderUID, 'event.payload.orderUID');
+        this.getOrderForPrint(event.payload.orderUID);
         return;
-
       default:
         console.log(`Unhandled user interface event ${event.type}`);
         return;
@@ -234,38 +222,30 @@ export class ShippingEditionComponent implements OnChanges, OnInit {
   }
 
 
+  @SkipIf('submitted')
   onShippingOrdersModalEvent(event: EventInfo) {
-    if (this.submitted) {
-      return;
-    }
-
     switch (event.type as ShippingOrdersModalEventType) {
       case ShippingOrdersModalEventType.CLOSE_MODAL_CLICKED:
         this.displayShippingOrdersModal = false;
         return;
-
       case ShippingOrdersModalEventType.CHANGE_ORDERS:
         Assertion.assertValue(event.payload.orders, 'event.payload.orders');
         this.validateRefreshShipping(event.payload.orders);
         return;
-
       case ShippingOrdersModalEventType.ADD_ORDER:
         Assertion.assertValue(event.payload.shippingUID, 'event.payload.shippingUID');
         Assertion.assertValue(event.payload.orderUID, 'event.payload.orderUID');
         this.AddOrderToShipping(event.payload.shippingUID, event.payload.orderUID);
         return;
-
       case ShippingOrdersModalEventType.REMOVE_ORDER:
         Assertion.assertValue(event.payload.shippingUID, 'event.payload.shippingUID');
         Assertion.assertValue(event.payload.orderUID, 'event.payload.orderUID');
         this.removeOrderToShipping(event.payload.shippingUID, event.payload.orderUID);
         return;
-
       case ShippingOrdersModalEventType.PRINT_ORDER:
-        Assertion.assertValue(event.payload.media, 'event.payload.media');
-        this.openFilePreview(event.payload.media, 'Order');
+        Assertion.assertValue(event.payload.orderUID, 'event.payload.orderUID');
+        this.getOrderForPrint(event.payload.orderUID);
         return;
-
       default:
         console.log(`Unhandled user interface event ${event.type}`);
         return;
@@ -273,26 +253,20 @@ export class ShippingEditionComponent implements OnChanges, OnInit {
   }
 
 
+  @SkipIf('submitted')
   onShippingPalletsTableEvent(event: EventInfo) {
-    if (this.submitted) {
-      return;
-    }
-
     switch (event.type as ShippingPalletsTableEventType) {
       case ShippingPalletsTableEventType.CREATE_PALLET_CLICKED:
         this.setShippingPalletSelected(EmptyShippingPalletWithPackages, true);
         return;
-
       case ShippingPalletsTableEventType.UPDATE_PALLET_CLICKED:
         Assertion.assertValue(event.payload.item, 'event.payload.item');
         this.setShippingPalletSelected(event.payload.item as ShippingPalletWithPackages);
         return;
-
       case ShippingPalletsTableEventType.DELETE_PALLET:
         Assertion.assertValue(event.payload.shippingPalletUID, 'event.payload.shippingPalletUID');
         this.deleteShippingPallet(this.shipping.shippingData.shippingUID, event.payload.shippingPalletUID);
         return;
-
       default:
         console.log(`Unhandled user interface event ${event.type}`);
         return;
@@ -300,32 +274,24 @@ export class ShippingEditionComponent implements OnChanges, OnInit {
   }
 
 
+  @SkipIf('submitted')
   onShippingPalletModalEvent(event: EventInfo) {
-    if (this.submitted) {
-      return;
-    }
-
     switch (event.type as ShippingPalletModalEventType) {
       case ShippingPalletModalEventType.CLOSE_MODAL_CLICKED:
         this.setShippingPalletSelected(EmptyShippingPalletWithPackages);
         return;
-
       case ShippingPalletModalEventType.CREATE_PALLET:
         Assertion.assertValue(event.payload.shippingPalletFields, 'event.payload.shippingPalletFields');
-
         this.createShippingPallet(this.shipping.shippingData.shippingUID,
                                   event.payload.shippingPalletFields as ShippingPalletFields);
         return;
-
       case ShippingPalletModalEventType.UPDATE_PALLET:
         Assertion.assertValue(event.payload.shippingPalletFields, 'event.payload.shippingPalletFields');
         Assertion.assertValue(event.payload.shippingPalletUID, 'event.payload.shippingPalletUID');
-
         this.updateShippingPallet(this.shipping.shippingData.shippingUID,
                                   event.payload.shippingPalletUID as string,
                                   event.payload.shippingPalletFields as ShippingPalletFields);
         return;
-
       default:
         console.log(`Unhandled user interface event ${event.type}`);
         return;
@@ -506,6 +472,36 @@ export class ShippingEditionComponent implements OnChanges, OnInit {
   }
 
 
+  private getOrderForPrint(orderUID: string) {
+    this.isLoading = true;
+
+    this.salesData.getOrderForPrint(orderUID)
+      .firstValue()
+      .then(x => this.openFilePreview(x, 'pedido'))
+      .finally(() => this.isLoading = false);
+  }
+
+
+  private getBillsForPrint(shippingUID: string) {
+    this.isLoading = true;
+
+    this.shippingData.getShippingBillsForPrint(shippingUID)
+      .firstValue()
+      .then(x => this.openFilePreview(x, 'facturas'))
+      .finally(() => this.isLoading = false);
+  }
+
+
+  private getLabelsForPrint(shippingUID: string) {
+    this.isLoading = true;
+
+    this.shippingData.getShippingLabelsForPrint(shippingUID)
+      .firstValue()
+      .then(x => this.openFilePreview(x, 'etiquetas'))
+      .finally(() => this.isLoading = false);
+  }
+
+
   private setShipping(shipping: Shipping) {
     // TODO: remove this
     shipping.shippingData.shippingMethod = DefaultShippingMethod;
@@ -656,17 +652,8 @@ export class ShippingEditionComponent implements OnChanges, OnInit {
   }
 
 
-  private openFilePreview(media: MediaBase, type: 'Label' | 'Order') {
-    const file: FileResource = {
-      url: media.url,
-      type: media.mediaType as FileType,
-    };
-
-    if (type === 'Label') {
-      this.filePreview.open(file); // TODO: fix label sizes: 700, 750
-      return;
-    }
-
+  private openFilePreview(file: FileResource, contentName: string) {
+    this.filePreviewHint = 'Información del ' + contentName;
     this.filePreview.open(file);
   }
 

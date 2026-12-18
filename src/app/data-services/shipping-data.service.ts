@@ -9,7 +9,7 @@ import { Injectable } from '@angular/core';
 
 import { Assertion, EmpObservable, HttpService, Identifiable } from '@app/core';
 
-import { Shipping, ShippingData, ShippingFields, ShippingFieldsQuery, ShippingPalletFields,
+import { FileResource, Shipping, ShippingData, ShippingFields, ShippingFieldsQuery, ShippingPalletFields,
          ShippingQuery, ShippingQueryType } from '@app/models';
 
 @Injectable()
@@ -39,6 +39,24 @@ export class ShippingDataService {
     const path = `v4/trade/sales/shipping/${queryType}/${shippingUID}`;
 
     return this.http.get<Shipping>(path);
+  }
+
+
+  getShippingBillsForPrint(shippingUID: string): EmpObservable<FileResource> {
+    Assertion.assertValue(shippingUID, 'shippingUID');
+
+    const path = `v4/trade/sales/shipping/delivery/${shippingUID}/print-bills`;
+
+    return this.http.get<FileResource>(path);
+  }
+
+
+  getShippingLabelsForPrint(shippingUID: string): EmpObservable<FileResource> {
+    Assertion.assertValue(shippingUID, 'shippingUID');
+
+    const path = `v4/trade/sales/shipping/delivery/${shippingUID}/print-labels`;
+
+    return this.http.get<FileResource>(path);
   }
 
 

@@ -62,7 +62,7 @@ export class ShippingOrdersModalComponent {
         return;
 
       case ShippingOrdersTableEventType.PRINT_ORDER:
-        Assertion.assertValue(event.payload.media, 'event.payload.media');
+        Assertion.assertValue(event.payload.orderUID, 'event.payload.orderUID');
         sendEvent(this.shippingOrdersModalEvent, ShippingOrdersModalEventType.PRINT_ORDER, event.payload);
         return;
 

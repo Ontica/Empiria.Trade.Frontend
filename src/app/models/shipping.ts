@@ -5,7 +5,7 @@
  * See LICENSE.txt in the project root for complete license information.
  */
 
-import { DateString, Empty, EmptyMediaBase, Identifiable, MediaBase, isEmpty } from '@app/core';
+import { DateString, Empty, Identifiable, isEmpty } from '@app/core';
 
 import { PackagingTotals } from './packing';
 
@@ -137,9 +137,6 @@ export interface ShippingData extends PackagingTotals {
 
   ordersCount: number;
   ordersTotal: number;
-
-  shippingLabelsMedia: MediaBase;
-  billingsMedia: MediaBase;
 }
 
 
@@ -155,8 +152,6 @@ export interface OrderForShipping extends PackagingTotals {
   totalPackages: number;
   totalWeight: number;
   totalVolume: number;
-
-  billingMedia: MediaBase;
 }
 
 
@@ -235,9 +230,6 @@ export const EmptyShippingData: ShippingData = {
   totalPackages: 0,
   totalWeight: 0,
   totalVolume: 0,
-
-  shippingLabelsMedia: EmptyMediaBase,
-  billingsMedia: EmptyMediaBase,
 };
 
 

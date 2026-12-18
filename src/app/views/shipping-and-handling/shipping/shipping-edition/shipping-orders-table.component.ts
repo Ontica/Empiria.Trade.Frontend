@@ -109,7 +109,7 @@ export class ShippingOrdersTableComponent implements OnChanges {
 
   onPrintOrderClicked(order: OrderForShipping) {
     sendEvent(this.shippingOrdersTableEvent, ShippingOrdersTableEventType.PRINT_ORDER,
-      { media: order.billingMedia });
+      { orderUID: order.orderUID });
   }
 
 
