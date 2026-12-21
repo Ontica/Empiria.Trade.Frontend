@@ -45,7 +45,7 @@ export class ShippingDataService {
   getShippingBillsForPrint(shippingUID: string): EmpObservable<FileResource> {
     Assertion.assertValue(shippingUID, 'shippingUID');
 
-    const path = `v4/trade/sales/shipping/delivery/${shippingUID}/print-bills`;
+    const path = `v4/trade/sales/shipping/${shippingUID}/print-bills`;
 
     return this.http.get<FileResource>(path);
   }
