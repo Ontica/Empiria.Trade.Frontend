@@ -7,13 +7,13 @@
 
 import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 
-import { EventInfo } from '@app/core';
-
-import { sendEvent } from '@app/shared/utils';
+import { Assertion, EventInfo } from '@app/core';
 
 import { SkipIf } from '@app/shared/decorators';
 
 import { MessageBoxService } from '@app/shared/services';
+
+import { sendEvent } from '@app/shared/utils';
 
 import { SalesDataService } from '@app/data-services';
 
@@ -33,6 +33,8 @@ export enum SaleOrderPrintViewEventType {
 export class SaleOrderPrintViewComponent implements OnChanges {
 
   @Input() orderData: SaleOrderData;
+
+  @Input() canGenerateBill = false;
 
   @Output() saleOrderPrintViewEvent = new EventEmitter<EventInfo>();
 
@@ -54,7 +56,7 @@ export class SaleOrderPrintViewComponent implements OnChanges {
   }
 
   get displayControls(): boolean {
-    return !this.hasError;
+    return !this.hasError && this.canGenerateBill;
   }
 
 
@@ -75,10 +77,9 @@ export class SaleOrderPrintViewComponent implements OnChanges {
         this.displayBillGenerator = false;
         return;
       case BillGeneratorEventType.GENERATED:
+        Assertion.assertValue(event.payload, 'event.payload');
         this.displayBillGenerator = false;
-        this.getDataForPrint();
-        sendEvent(this.saleOrderPrintViewEvent, SaleOrderPrintViewEventType.BILL_GENERATED,
-          { orderUID: this.orderData.uid });
+        sendEvent(this.saleOrderPrintViewEvent, SaleOrderPrintViewEventType.BILL_GENERATED, event.payload);
         return;
       default:
         console.log(`Unhandled user interface event ${event.type}`);

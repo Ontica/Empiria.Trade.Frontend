@@ -191,6 +191,7 @@ export interface SaleOrderActions {
     closePacking: boolean;
     editShipping: boolean;
     sendShipping: boolean;
+    generateBill: boolean;
   };
   show: {
     orderData: boolean;
@@ -304,6 +305,7 @@ export const EmptySaleOrderActions: SaleOrderActions = {
     closePacking: false,
     editShipping: false,
     sendShipping: false,
+    generateBill: false,
   },
   show: {
     orderData: false,

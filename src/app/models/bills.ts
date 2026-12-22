@@ -16,6 +16,24 @@ import { HistoryEntry } from './history';
 import { SaleOrderData } from './sales-orders';
 
 
+export interface CustomerBillingData {
+  rfc: string;
+  nombreRazonSocial: string;
+  codigoPostalFiscal: string;
+  regimenFiscal: string;
+  email: string;
+}
+
+
+export const EmptyCustomerBillingData: CustomerBillingData = {
+  rfc: '',
+  nombreRazonSocial: '',
+  codigoPostalFiscal: '',
+  regimenFiscal: '',
+  email: '',
+};
+
+
 export enum BillsStatus {
   Pending   = 'Pending',
   Validated = 'Validated',
@@ -90,7 +108,7 @@ export interface BillFields {
   codigoPostalFiscal: string;
   regimenFiscal: string;
   usoCFDI: string;
-  correoElectronico: string;
+  email: string;
   metodoPago: string;
   formaPago: string;
 }

@@ -7,7 +7,7 @@
 
 import { DateString, Identifiable, isEmpty } from '@app/core';
 
-import { Address, Contact, Party } from '@app/models';
+import { Address, Contact, CustomerBillingData, EmptyCustomerBillingData, Party } from '@app/models';
 
 
 export const PaymentConditionsList: Identifiable[] = [
@@ -20,6 +20,7 @@ export interface Customer extends Party {
   uid: string;
   name: string;
   priceList: string;
+  billingData: CustomerBillingData;
   contacts: Contact[];
   addresses: Address[];
 }
@@ -29,6 +30,7 @@ export const EmptyCustomer: Customer = {
   uid: '',
   name: '',
   priceList: '',
+  billingData: EmptyCustomerBillingData,
   contacts: [],
   addresses: [],
 };

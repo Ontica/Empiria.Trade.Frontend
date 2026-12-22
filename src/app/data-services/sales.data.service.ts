@@ -10,7 +10,7 @@ import { Injectable } from '@angular/core';
 import { Assertion, EmpObservable, HttpService, Identifiable } from '@app/core';
 
 import { SaleOrderHolder, OrdersDataTable, SaleOrderFields, SalesOrdersQuery,
-         FileResource } from '@app/models';
+         FileResource, BillHolder, BillFields } from '@app/models';
 
 
 @Injectable()
@@ -131,6 +131,16 @@ export class SalesDataService {
     const path = `v4/trade/sales/orders/${orderUID}/cancel`;
 
     return this.http.delete<SaleOrderHolder>(path);
+  }
+
+
+  generateBill(orderUID: string, dataFields: BillFields): EmpObservable<BillHolder> {
+    Assertion.assertValue(orderUID, 'orderUID');
+    Assertion.assertValue(dataFields, 'dataFields');
+
+    const path = `v4/trade/sales/orders/${orderUID}/generate-bill`;
+
+    return this.http.post<BillHolder>(path, dataFields);
   }
 
 }

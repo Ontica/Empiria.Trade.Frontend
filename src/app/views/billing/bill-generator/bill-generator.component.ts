@@ -5,17 +5,23 @@
  * See LICENSE.txt in the project root for complete license information.
  */
 
-import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output } from '@angular/core';
 
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 
+import { combineLatest } from 'rxjs';
+
 import { DateString, EventInfo, Identifiable } from '@app/core';
+
+import { PresentationLayer, SubscriptionHelper } from '@app/core/presentation';
+
+import { CataloguesStateSelector } from '@app/presentation/exported.presentation.types';
 
 import { FormHelper, sendEvent } from '@app/shared/utils';
 
 import { SkipIf } from '@app/shared/decorators';
 
-import { MessageBoxService } from '@app/shared/services';
+import { SalesDataService } from '@app/data-services';
 
 import { BillFields, EmptySaleOrderData, SaleOrderData } from '@app/models';
 
@@ -35,26 +41,30 @@ interface BillGeneratorFormModel extends FormGroup<{
   codigoPostalFiscal: FormControl<string>;
   regimenFiscal: FormControl<string>;
   usoCFDI: FormControl<string>;
-  correoElectronico: FormControl<string>;
   metodoPago: FormControl<string>;
   formaPago: FormControl<string>;
+  email: FormControl<string>;
 }> { }
 
 @Component({
   selector: 'emp-ng-bill-generator',
   templateUrl: './bill-generator.component.html',
 })
-export class BillGeneratorComponent implements OnChanges {
+export class BillGeneratorComponent implements OnChanges, OnInit, OnDestroy {
 
   @Input() orderData: SaleOrderData = EmptySaleOrderData;
 
   @Output() billGeneratorEvent = new EventEmitter<EventInfo>();
+
+  helper: SubscriptionHelper;
 
   form: BillGeneratorFormModel;
 
   formHelper = FormHelper;
 
   submitted = false;
+
+  isLoading = false;
 
   regimenFiscalList: Identifiable[] = [];
 
@@ -65,13 +75,25 @@ export class BillGeneratorComponent implements OnChanges {
   formaPagoList: Identifiable[] = [];
 
 
-  constructor(private messageBox: MessageBoxService) {
+  constructor(private uiLayer: PresentationLayer,
+              private salesData: SalesDataService) {
+    this.helper = uiLayer.createSubscriptionHelper();
     this.initForm();
   }
 
 
   ngOnChanges() {
-    this.setOrderData();
+    this.setFormData();
+  }
+
+
+  ngOnInit() {
+    this.loadDataLists();
+  }
+
+
+  ngOnDestroy() {
+    this.helper.destroy();
   }
 
 
@@ -89,6 +111,25 @@ export class BillGeneratorComponent implements OnChanges {
   }
 
 
+  private loadDataLists() {
+    this.isLoading = true;
+
+    combineLatest([
+      this.helper.select<Identifiable[]>(CataloguesStateSelector.SAT_REGIMENES_FISCALES),
+      this.helper.select<Identifiable[]>(CataloguesStateSelector.SAT_USOS_CFDI),
+      this.helper.select<Identifiable[]>(CataloguesStateSelector.SAT_METODOS_PAGO),
+      this.helper.select<Identifiable[]>(CataloguesStateSelector.SAT_FORMAS_PAGO),
+    ])
+    .subscribe(([a, b, c, d]) => {
+      this.regimenFiscalList = a;
+      this.usoCFDIList = b;
+      this.metodoPagoList = c;
+      this.formaPagoList = d;
+      this.isLoading = a.length === 0;
+    });
+  }
+
+
   private initForm() {
     const fb = new FormBuilder();
 
@@ -102,7 +143,7 @@ export class BillGeneratorComponent implements OnChanges {
       codigoPostalFiscal: ['', [Validators.required, Validators.pattern(/^\d{5}$/)]],
       regimenFiscal: ['', Validators.required],
       usoCFDI: ['', Validators.required],
-      correoElectronico: ['', [Validators.required, Validators.email]],
+      email: ['', [Validators.required, Validators.email]],
       metodoPago: ['', Validators.required],
       formaPago: ['', Validators.required],
     });
@@ -119,12 +160,17 @@ export class BillGeneratorComponent implements OnChanges {
   }
 
 
-  private setOrderData() {
+  private setFormData() {
     this.form.patchValue({
       orderNumber: this.orderData?.orderNumber ?? '',
       orderTime: this.orderData?.orderTime ?? '',
       orderTotal: this.orderData?.orderTotal ?? 0,
       customerName: this.orderData?.customer?.name ?? '',
+      rfc: this.orderData.customer.billingData?.rfc ?? '',
+      nombreRazonSocial: this.orderData.customer.billingData?.nombreRazonSocial ?? '',
+      codigoPostalFiscal: this.orderData.customer.billingData?.codigoPostalFiscal ?? '',
+      regimenFiscal: this.orderData.customer.billingData?.regimenFiscal ?? '',
+      email: this.orderData.customer.billingData?.email ?? '',
     });
   }
 
@@ -138,9 +184,9 @@ export class BillGeneratorComponent implements OnChanges {
       codigoPostalFiscal: formModel.codigoPostalFiscal ?? '',
       regimenFiscal: formModel.regimenFiscal ?? '',
       usoCFDI: formModel.usoCFDI ?? '',
-      correoElectronico: formModel.correoElectronico ?? '',
       metodoPago: formModel.metodoPago ?? '',
       formaPago: formModel.formaPago ?? '',
+      email: formModel.email ?? '',
     };
 
     return data;
@@ -150,10 +196,10 @@ export class BillGeneratorComponent implements OnChanges {
   private generateBill(dataFields: BillFields) {
     this.submitted = true;
 
-    setTimeout(() => {
-      this.messageBox.showInDevelopment('Generar factura', dataFields);
-      this.submitted = false;
-    }, 500);
+    this.salesData.generateBill(this.orderData.uid, dataFields)
+      .firstValue()
+      .then(x => sendEvent(this.billGeneratorEvent, BillGeneratorEventType.GENERATED, { data: x }))
+      .finally(() => this.submitted = false);
   }
 
 }
