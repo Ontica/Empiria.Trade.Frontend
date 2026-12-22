@@ -18,6 +18,7 @@ import { EmpInputKeysDirective } from './input-keys.directive';
 import { EmpIntegerDirective } from './integer.directive';
 import { EmpNumerationDirective } from './numeration.directive';
 import { EmpPreventDefaultDirective } from './prevent-default.directive';
+import { EmpReferenceNumberDirective } from './reference-number.directive';
 import { EmpResizableDirective } from './resizable.directive';
 import { EmpStopPropagationDirective } from './stop-propagation.directive';
 import { EmpTextareaAutoresizeDirective } from './text-area-autoresize.directive';
@@ -41,6 +42,7 @@ import { EmpTextTruncateToggleDirective } from './text-truncate-toggle.directive
     EmpIntegerDirective,
     EmpNumerationDirective,
     EmpPreventDefaultDirective,
+    EmpReferenceNumberDirective,
     EmpResizableDirective,
     EmpStopPropagationDirective,
     EmpTextareaAutoresizeDirective,
@@ -58,6 +60,7 @@ import { EmpTextTruncateToggleDirective } from './text-truncate-toggle.directive
     EmpIntegerDirective,
     EmpNumerationDirective,
     EmpPreventDefaultDirective,
+    EmpReferenceNumberDirective,
     EmpResizableDirective,
     EmpStopPropagationDirective,
     EmpTextareaAutoresizeDirective,
