@@ -21,6 +21,9 @@ export interface CustomerBillingData {
   nombreRazonSocial: string;
   codigoPostalFiscal: string;
   regimenFiscal: string;
+  usoCFDI: string;
+  metodoPago: string;
+  formaPago: string;
   email: string;
 }
 
@@ -30,6 +33,9 @@ export const EmptyCustomerBillingData: CustomerBillingData = {
   nombreRazonSocial: '',
   codigoPostalFiscal: '',
   regimenFiscal: '',
+  usoCFDI: '',
+  metodoPago: '',
+  formaPago: '',
   email: '',
 };
 
@@ -108,9 +114,9 @@ export interface BillFields {
   codigoPostalFiscal: string;
   regimenFiscal: string;
   usoCFDI: string;
-  email: string;
   metodoPago: string;
   formaPago: string;
+  email: string;
 }
 
 

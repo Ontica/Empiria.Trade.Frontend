@@ -104,7 +104,9 @@ export class BillGeneratorComponent implements OnChanges, OnInit, OnDestroy {
 
   @SkipIf('submitted')
   onSubmitButtonClicked() {
-    if (this.formHelper.isFormReadyAndInvalidate(this.form)) {
+    FormHelper.markFormControlsAsTouched(this.form);
+
+    if (this.form.valid) {
       const dataFields = this.getFormData();
       this.generateBill(dataFields);
     }
@@ -152,26 +154,38 @@ export class BillGeneratorComponent implements OnChanges, OnInit, OnDestroy {
   }
 
 
-  private validateDisabledFields() {
-    FormHelper.setDisableControl(this.form.controls.orderNumber);
-    FormHelper.setDisableControl(this.form.controls.orderTime);
-    FormHelper.setDisableControl(this.form.controls.orderTotal);
-    FormHelper.setDisableControl(this.form.controls.customerName);
-  }
-
-
   private setFormData() {
     this.form.patchValue({
       orderNumber: this.orderData?.orderNumber ?? '',
       orderTime: this.orderData?.orderTime ?? '',
       orderTotal: this.orderData?.orderTotal ?? 0,
       customerName: this.orderData?.customer?.name ?? '',
+
       rfc: this.orderData.customer.billingData?.rfc ?? '',
       nombreRazonSocial: this.orderData.customer.billingData?.nombreRazonSocial ?? '',
       codigoPostalFiscal: this.orderData.customer.billingData?.codigoPostalFiscal ?? '',
       regimenFiscal: this.orderData.customer.billingData?.regimenFiscal ?? '',
+      usoCFDI: this.orderData.customer.billingData?.usoCFDI ?? '',
+      metodoPago: this.orderData.customer.billingData?.metodoPago ?? '',
+      formaPago: this.orderData.customer.billingData?.formaPago ?? '',
+
       email: this.orderData.customer.billingData?.email ?? '',
     });
+
+    this.validateDisabledFields();
+  }
+
+
+  private validateDisabledFields() {
+    FormHelper.setDisableControl(this.form.controls.orderNumber);
+    FormHelper.setDisableControl(this.form.controls.orderTime);
+    FormHelper.setDisableControl(this.form.controls.orderTotal);
+    FormHelper.setDisableControl(this.form.controls.customerName);
+
+    FormHelper.setDisableControl(this.form.controls.rfc, !!this.form.controls.rfc.value);
+    FormHelper.setDisableControl(this.form.controls.nombreRazonSocial, !!this.form.controls.nombreRazonSocial.value);
+    FormHelper.setDisableControl(this.form.controls.codigoPostalFiscal, !!this.form.controls.codigoPostalFiscal.value);
+    FormHelper.setDisableControl(this.form.controls.regimenFiscal, !!this.form.controls.regimenFiscal.value);
   }
 
 

@@ -43,6 +43,7 @@
 
       <emp-trade-sale-order-print-view
         [orderData]="order.orderData"
+        [canGenerateBill]="order.actions.can.generateBill"
         (saleOrderPrintViewEvent)="onSaleOrderPrintViewEvent($event)">
 
       </emp-trade-sale-order-print-view>
